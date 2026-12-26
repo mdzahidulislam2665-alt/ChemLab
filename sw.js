@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "chemlab-v2";
+const CACHE_NAME = "chemlab-v3";
 
 const ASSETS = [
   "./",
@@ -13,27 +13,44 @@ const ASSETS = [
 // INSTALL
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(async cache => {
-      await cache.addAll(ASSETS);
-    })
-  );
+    (async () => {
+      const cache = await caches.open(CACHE_NAME);
 
-  self.skipWaiting();
+      await Promise.allSettled(
+        ASSETS.map(async asset => {
+          const response = await fetch(asset, {
+            cache: "reload"
+          });
+
+          if (response.ok) {
+            await cache.put(asset, response);
+          }
+        })
+      );
+
+      await self.skipWaiting();
+    })()
+  );
 });
 
 // ACTIVATE
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys
-          .filter(key => key !== CACHE_NAME)
-          .map(key => caches.delete(key))
-      )
-    )
-  );
+    (async () => {
+      const keys = await caches.keys();
 
-  self.clients.claim();
+      await Promise.all(
+        keys
+          .filter(key =>
+            key.startsWith("chemlab-") &&
+            key !== CACHE_NAME
+          )
+          .map(key => caches.delete(key))
+      );
+
+      await self.clients.claim();
+    })()
+  );
 });
 
 // FETCH
@@ -45,8 +62,47 @@ self.addEventListener("fetch", event => {
 
   if (url.origin !== self.location.origin) return;
 
+  // HTML PAGE: NETWORK FIRST
+  if (event.request.mode === "navigate") {
+
+    event.respondWith(
+      (async () => {
+        try {
+          const response = await fetch(event.request);
+
+          if (response.ok) {
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put("./index.html", response.clone());
+          }
+
+          return response;
+
+        } catch (error) {
+          const cached = await caches.match("./index.html");
+
+          if (cached) return cached;
+
+          return new Response(
+            "ChemLab is currently offline. Please connect to the internet.",
+            {
+              status: 503,
+              headers: {
+                "Content-Type": "text/plain; charset=utf-8"
+              }
+            }
+          );
+        }
+      })()
+    );
+
+    return;
+  }
+
+  // OTHER FILES
   event.respondWith(
-    caches.match(event.request).then(async cached => {
+    (async () => {
+
+      const cached = await caches.match(event.request);
 
       if (cached) return cached;
 
@@ -55,22 +111,18 @@ self.addEventListener("fetch", event => {
 
         if (response.ok) {
           const cache = await caches.open(CACHE_NAME);
-          cache.put(event.request, response.clone());
+          await cache.put(event.request, response.clone());
         }
 
         return response;
 
       } catch (error) {
-
-        if (event.request.mode === "navigate") {
-          return caches.match("./index.html");
-        }
-
-        throw error;
-
+        return new Response("File unavailable", {
+          status: 503
+        });
       }
 
-    })
+    })()
   );
 
 });
