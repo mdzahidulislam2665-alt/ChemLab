@@ -1,7 +1,7 @@
 
-const CACHE_NAME = "chemlab-v2";
+const CACHE_NAME = "chemistry-lab-v1";
 
-const FILES_TO_CACHE = [
+const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
@@ -11,9 +11,10 @@ const FILES_TO_CACHE = [
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(FILES_TO_CACHE);
+      return cache.addAll(ASSETS);
     })
   );
+
   self.skipWaiting();
 });
 
@@ -27,6 +28,7 @@ self.addEventListener("activate", event => {
       )
     )
   );
+
   self.clients.claim();
 });
 
