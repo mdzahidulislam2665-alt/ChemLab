@@ -1,101 +1,85 @@
 
 // =================================
-// CHEMLAB - APP.JS
+// CHEMLAB - APP.JS (FIXED)
 // =================================
 
-// PWA INSTALLATION
+document.addEventListener("DOMContentLoaded", () => {
 
-let deferredPrompt;
+  console.log("ChemLab App Started");
 
-const installBtn = document.getElementById("installBtn");
+  // SPLASH SCREEN SAFETY
+  const splash = document.getElementById("splashScreen");
 
-window.addEventListener("beforeinstallprompt", (event) => {
-  event.preventDefault();
+  function hideSplash() {
+    if (splash) {
+      splash.classList.add("hide");
+    }
+  }
 
-  deferredPrompt = event;
+  setTimeout(hideSplash, 2500);
+
+  // PWA INSTALLATION
+  let deferredPrompt;
+
+  const installBtn = document.getElementById("installBtn");
 
   if (installBtn) {
-    installBtn.hidden = false;
-  }
-});
+    installBtn.classList.remove("visible");
 
-if (installBtn) {
-  installBtn.addEventListener("click", async () => {
-
-    if (!deferredPrompt) {
-      alert("এই মুহূর্তে Install করা যাচ্ছে না।");
-      return;
-    }
-
-    deferredPrompt.prompt();
-
-    const result = await deferredPrompt.userChoice;
-
-    if (result.outcome === "accepted") {
-      installBtn.hidden = true;
-    }
-
-    deferredPrompt = null;
-  });
-}
-
-window.addEventListener("appinstalled", () => {
-  if (installBtn) {
-    installBtn.hidden = true;
-  }
-  console.log("ChemLab successfully installed!");
-});
-
-
-// =================================
-// ELEMENT SEARCH
-// =================================
-
-const searchInput = document.getElementById("elementSearch");
-
-if (searchInput) {
-  searchInput.addEventListener("input", function () {
-
-    const searchValue = this.value.toLowerCase().trim();
-
-    const cards = document.querySelectorAll(".lab-card");
-
-    cards.forEach(card => {
-
-      const cardText = card.innerText.toLowerCase();
-
-      card.style.display =
-        cardText.includes(searchValue) ? "" : "none";
-
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredPrompt = event;
+      installBtn.classList.add("visible");
     });
 
-  });
-}
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) {
+        alert("এই মুহূর্তে Install করা যাচ্ছে না।");
+        return;
+      }
 
+      deferredPrompt.prompt();
 
-// =================================
-// SERVICE WORKER
-// =================================
+      const result = await deferredPrompt.userChoice;
 
-if ("serviceWorker" in navigator) {
+      if (result.outcome === "accepted") {
+        installBtn.classList.remove("visible");
+      }
 
-  window.addEventListener("load", () => {
+      deferredPrompt = null;
+    });
 
+    window.addEventListener("appinstalled", () => {
+      installBtn.classList.remove("visible");
+    });
+  }
+
+  // ELEMENT SEARCH
+  const searchInput = document.getElementById("elementSearch");
+
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      const searchValue = this.value.toLowerCase().trim();
+      const cards = document.querySelectorAll(".lab-card");
+
+      cards.forEach(card => {
+        const cardText = card.innerText.toLowerCase();
+
+        card.style.display =
+          cardText.includes(searchValue) ? "" : "none";
+      });
+    });
+  }
+
+  // SERVICE WORKER
+  if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js")
-      .then(() => {
-        console.log("ChemLab Service Worker Registered");
+      .then(registration => {
+        console.log("Service Worker Registered:", registration.scope);
       })
       .catch(error => {
         console.error("Service Worker Error:", error);
       });
+  }
 
-  });
-
-}
-
-
-// =================================
-// CHEMLAB STARTED
-// =================================
-
-console.log("Welcome to ChemLab!");
+});
