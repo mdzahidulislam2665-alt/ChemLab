@@ -1,14 +1,14 @@
 
 {
-  "name": "ChemLab",
-  "short_name": "ChemLab",
-  "description": "Complete Chemistry Encyclopedia",
-  "start_url": "./index.html",
+  "name": "Chemistry Lab",
+  "short_name": "Chem Lab",
+  "description": "Explore the World of Chemistry",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#071426",
-  "theme_color": "#071426",
   "orientation": "portrait",
+  "background_color": "#F4FAFF",
+  "theme_color": "#EAF6FF",
   "icons": [
     {
       "src": "./icon.svg",
