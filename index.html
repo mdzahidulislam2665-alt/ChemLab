@@ -10,7 +10,7 @@
   <title>ChemLab | Chemistry Lab</title>
 
   <link rel="manifest" href="./manifest.web">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./style.css">
 
   <style>
     #installBtn {
@@ -30,33 +30,6 @@
       display: block;
     }
 
-    #installMessage {
-      display: none;
-      position: fixed;
-      bottom: 85px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: max-content;
-      max-width: 85%;
-      padding: 13px 18px;
-      background: #172438;
-      color: white;
-      border: 1px solid #00c6ff;
-      border-radius: 14px;
-      text-align: center;
-      z-index: 10000;
-      font-size: 13px;
-      box-shadow: 0 5px 25px #0005;
-    }
-
-    #installMessage.show {
-      display: block;
-    }
-
-    .lab-card {
-      cursor: pointer;
-    }
-
     #splashScreen {
       transition: opacity .7s ease, visibility .7s ease;
     }
@@ -72,14 +45,16 @@
     }
 
     @keyframes atomSpin {
-      to { transform: rotate(360deg); }
+      to {
+        transform: rotate(360deg);
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- Splash Screen -->
+  <!-- SPLASH SCREEN -->
   <div id="splashScreen">
     <div class="splash-atom">⚛</div>
     <h1>ChemLab</h1>
@@ -87,7 +62,7 @@
     <div class="loader"></div>
   </div>
 
-  <!-- Header -->
+  <!-- HEADER -->
   <header class="header">
 
     <div class="logo">
@@ -104,7 +79,7 @@
 
   </header>
 
-  <!-- Main Content -->
+  <!-- MAIN -->
   <main>
 
     <section class="hero">
@@ -120,7 +95,7 @@
       </p>
     </section>
 
-    <!-- Search -->
+    <!-- SEARCH -->
     <section class="search-section">
 
       <input
@@ -131,7 +106,7 @@
 
     </section>
 
-    <!-- Dashboard -->
+    <!-- DASHBOARD -->
     <section class="dashboard">
 
       <div class="section-heading">
@@ -202,9 +177,10 @@
         </div>
 
       </div>
+
     </section>
 
-    <!-- Dynamic Content -->
+    <!-- DYNAMIC CONTENT -->
     <section id="pageContent" class="page-content">
 
       <h2>Welcome to ChemLab</h2>
@@ -217,7 +193,7 @@
 
   </main>
 
-  <!-- Footer -->
+  <!-- FOOTER -->
   <footer>
 
     <h3>⚛️ ChemLab</h3>
@@ -228,15 +204,11 @@
 
   </footer>
 
-  <!-- Install Help Message -->
+  <!-- INSTALL MESSAGE -->
   <div id="installMessage"></div>
 
-  <!-- App JavaScript -->
-  <script src="app.js"></script>
-
+  <!-- PAGE NAVIGATION -->
   <script>
-
-    // Laboratory Pages
     function openPage(page) {
 
       const content =
@@ -287,12 +259,23 @@
       });
 
     }
+  </script>
 
+  <!-- APP JS -->
+  <script src="./app.js"></script>
 
-    // Splash Screen
-    window.addEventListener("load", function() {
+  <!-- SPLASH SCREEN FIX -->
+  <script>
 
-      setTimeout(function() {
+    (function() {
+
+      let splashHidden = false;
+
+      function hideSplashScreen() {
+
+        if (splashHidden) return;
+
+        splashHidden = true;
 
         const splash =
           document.getElementById("splashScreen");
@@ -301,160 +284,20 @@
           splash.classList.add("hide");
         }
 
-      }, 2200);
-
-    });
-
-
-    // PWA Installation System
-    let deferredPrompt = null;
-
-    const installBtn =
-      document.getElementById("installBtn");
-
-    const installMessage =
-      document.getElementById("installMessage");
-
-
-    function showInstallMessage(message) {
-
-      installMessage.textContent = message;
-
-      installMessage.classList.add("show");
-
-      setTimeout(function() {
-
-        installMessage.classList.remove("show");
-
-      }, 4500);
-
-    }
-
-
-    function checkInstalled() {
-
-      const standalone =
-        window.matchMedia(
-          "(display-mode: standalone)"
-        ).matches;
-
-      const iosStandalone =
-        window.navigator.standalone === true;
-
-      if (standalone || iosStandalone) {
-
-        installBtn.classList.remove("visible");
-
-        return true;
-
       }
 
-      return false;
+      // Normal splash timer
+      setTimeout(hideSplashScreen, 2200);
 
-    }
+      // Emergency fallback
+      setTimeout(hideSplashScreen, 5000);
 
-
-    // Browser Install Event
-    window.addEventListener(
-      "beforeinstallprompt",
-      function(event) {
-
-        event.preventDefault();
-
-        deferredPrompt = event;
-
-        if (!checkInstalled()) {
-
-          installBtn.classList.add("visible");
-
-        }
-
-      }
-    );
-
-
-    // Install Button Click
-    installBtn.addEventListener(
-      "click",
-      async function() {
-
-        if (checkInstalled()) return;
-
-        if (deferredPrompt) {
-
-          deferredPrompt.prompt();
-
-          const result =
-            await deferredPrompt.userChoice;
-
-          if (result.outcome === "accepted") {
-
-            installBtn.classList.remove("visible");
-
-            showInstallMessage(
-              "ChemLab ইনস্টল করার অনুরোধ গ্রহণ করা হয়েছে!"
-            );
-
-          }
-
-          deferredPrompt = null;
-
-        } else {
-
-          showInstallMessage(
-            "Chrome-এর উপরের তিন ডট মেনু থেকে Install App অথবা Add to Home Screen নির্বাচন করো।"
-          );
-
-        }
-
-      }
-    );
-
-
-    // App Installed Event
-    window.addEventListener(
-      "appinstalled",
-      function() {
-
-        installBtn.classList.remove("visible");
-
-        deferredPrompt = null;
-
-        showInstallMessage(
-          "ChemLab সফলভাবে ইনস্টল হয়েছে!"
-        );
-
-      }
-    );
-
-
-    // Service Worker Registration
-    if ("serviceWorker" in navigator) {
-
+      // Page load fallback
       window.addEventListener("load", function() {
-
-        navigator.serviceWorker
-          .register("./sw.js")
-          .then(function(registration) {
-
-            console.log(
-              "Service Worker Registered:",
-              registration.scope
-            );
-
-          })
-          .catch(function(error) {
-
-            console.error(
-              "Service Worker Error:",
-              error
-            );
-
-          });
-
+        setTimeout(hideSplashScreen, 500);
       });
 
-    }
+    })();
 
   </script>
 
