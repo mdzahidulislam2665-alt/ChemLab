@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#101827">
   <meta name="description" content="ChemLab - Explore the world of Chemistry">
   <title>ChemLab | Chemistry Lab</title>
+
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -115,16 +116,19 @@
 
   </main>
 
+  <!-- Footer -->
   <footer>
     <h3>⚛️ ChemLab</h3>
     <p>Explore • Learn • Discover</p>
     <p>© 2026 ChemLab</p>
   </footer>
 
+  <!-- App JavaScript -->
   <script src="app.js"></script>
 
   <script>
     function openPage(page) {
+
       const content = document.getElementById("pageContent");
 
       const pages = {
@@ -136,24 +140,31 @@
         reactions: ["Chemical Reactions", "এখানে রাসায়নিক বিক্রিয়া থাকবে।"]
       };
 
+      if (!pages[page]) return;
+
       content.innerHTML =
-        "<h2>" + pages[page][0] + "</h2><p>" + pages[page][1] + "</p>";
+        "<h2>" + pages[page][0] + "</h2>" +
+        "<p>" + pages[page][1] + "</p>";
 
-      content.scrollIntoView({behavior: "smooth"});
-    }
-
-    window.addEventListener("load", function() {
-      setTimeout(function() {
-        const splash = document.getElementById("splashScreen");
-        if (splash) splash.classList.add("hide");
-      }, 2200);
-    });
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", function() {
-        navigator.serviceWorker.register("./sw.js");
+      content.scrollIntoView({
+        behavior: "smooth"
       });
     }
+
+    // Splash Screen Animation
+    window.addEventListener("load", function() {
+
+      setTimeout(function() {
+
+        const splash = document.getElementById("splashScreen");
+
+        if (splash) {
+          splash.classList.add("hide");
+        }
+
+      }, 2200);
+
+    });
   </script>
 
 </body>
