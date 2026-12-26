@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071321">
+<meta name="description" content="ChemLab — Your Complete Digital Chemistry Universe">
+<link rel="manifest" href="manifest.webmanifest">
+<title>ChemLab — Chemistry Universe</title>
+<style>
+:root{--bg:#06111f;--panel:#0c1d30;--panel2:#102740;--line:#1d3b55;--cyan:#38d9ff;--blue:#438cff;--text:#e9f6ff;--muted:#91a9bd;--green:#50e3b1;--shadow:0 12px 35px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#123c5c 0,transparent 36%),linear-gradient(160deg,#06111f,#08182a 60%,#06111f);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;min-height:100vh}
+button,input{font:inherit}.app{max-width:1100px;margin:auto;padding:16px 16px 100px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#36dfff,#286bff);display:grid;place-items:center;color:#031322;font-size:24px;box-shadow:0 0 25px #24cfff55}.brand h1{font-size:20px;margin:0;letter-spacing:.4px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.2px}.install{border:1px solid #38d9ff77;background:#12334a;color:#bcefff;padding:10px 13px;border-radius:12px;font-weight:700}
+.hero{margin-top:22px;padding:23px;border:1px solid #28749a66;border-radius:24px;background:linear-gradient(120deg,#0d2940ed,#10233bd9);box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"⚛";position:absolute;right:12px;top:-30px;font-size:180px;color:#39d9ff12}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800}.hero h2{font-size:clamp(27px,6vw,42px);line-height:1.12;margin:9px 0}.hero p{color:#b2c9dc;max-width:500px;font-size:14px;line-height:1.65;margin:0 0 18px}.primary{border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(100deg,#26cfff,#477cff);color:#031321;font-weight:800}.section-head{display:flex;align-items:end;justify-content:space-between;margin:26px 2px 12px}.section-head h3{margin:0;font-size:18px}.section-head span{color:var(--muted);font-size:11px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stat{background:#0b2033;border:1px solid var(--line);padding:13px;border-radius:16px}.stat b{font-size:21px;color:var(--cyan);display:block}.stat small{color:var(--muted);font-size:11px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{background:linear-gradient(145deg,#102840,#0a1b2d);border:1px solid var(--line);border-radius:17px;padding:15px;min-height:126px;text-align:left;color:var(--text);cursor:pointer;transition:.18s}.tile:active{transform:scale(.98)}.tile .ico{font-size:25px}.tile b{display:block;margin:9px 0 4px;font-size:14px}.tile small{color:var(--muted);font-size:11px;line-height:1.45}.search{display:flex;gap:8px;margin-top:18px}.search input{min-width:0;flex:1;background:#081a2a;border:1px solid var(--line);border-radius:13px;padding:13px;color:var(--text);outline:none}.search input:focus{border-color:var(--cyan)}.search button{border:1px solid var(--line);background:#12334a;color:var(--cyan);border-radius:13px;padding:0 14px}.content{display:none;margin-top:22px}.content.active{display:block}.back{background:#102840;border:1px solid var(--line);color:var(--cyan);border-radius:10px;padding:9px 12px;margin-bottom:14px}.placeholder{background:#0b2033;border:1px dashed #2c5876;border-radius:18px;padding:22px;color:#b7cad9;line-height:1.7}.bottom{position:fixed;bottom:0;left:0;right:0;background:#071321ed;backdrop-filter:blur(16px);border-top:1px solid #1d3b55;display:flex;justify-content:center;z-index:5}.nav{width:min(100%,700px);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom))}.nav button{background:none;border:0;color:#8199ad;font-size:10px;display:grid;gap:3px;justify-items:center;min-width:55px}.nav button span{font-size:19px}.nav button.active{color:var(--cyan)}.notice{color:var(--muted);font-size:11px;line-height:1.6;margin-top:22px;text-align:center}.pill{display:inline-block;background:#103a4c;color:#7deaff;border:1px solid #1a607a;padding:4px 8px;border-radius:20px;font-size:10px;margin:3px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}.hero{padding:34px}.app{padding-top:24px}.stats{max-width:500px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">⚗</div><div><h1>ChemLab</h1><small>CHEMISTRY UNIVERSE</small></div></div>
+ <button class="install" id="installBtn">⇩ Install</button>
+</header>
+
+<main id="home">
+ <section class="hero">
+  <div class="eyebrow">WELCOME TO YOUR DIGITAL LAB</div>
+  <h2>Explore the<br><span style="color:#43dcff">Chemistry Universe.</span></h2>
+  <p>মৌল, পরমাণু, যৌগ, বিক্রিয়া ও ভার্চুয়াল পরীক্ষণ—রসায়নের বিশাল জগৎ এক জায়গায়।</p>
+  <button class="primary" onclick="openModule('periodic')">Explore Periodic Table →</button>
+  <div class="stats"><div class="stat"><b>118</b><small>Elements</small></div><div class="stat"><b>∞</b><small>Discoveries</small></div><div class="stat"><b>3D</b><small>Learning Lab</small></div></div>
+ </section>
+ <div class="search"><input id="globalSearch" placeholder="মৌল, যৌগ বা বিষয় খুঁজুন..." aria-label="Search ChemLab"><button onclick="searchApp()">⌕</button></div>
+ <div class="section-head"><h3>Explore Modules</h3><span>LEARN • DISCOVER • EXPLORE</span></div>
+ <section class="grid">
+  <button class="tile" onclick="openModule('periodic')"><div class="ico">⚛️</div><b>Periodic Table</b><small>১১৮টি মৌলের তথ্য ও শ্রেণিবিন্যাস</small></button>
+  <button class="tile" onclick="openModule('atom')"><div class="ico">🪐</div><b>Atom Laboratory</b><small>পরমাণুর গঠন ও ইলেকট্রন বিন্যাস</small></button>
+  <button class="tile" onclick="openModule('compounds')"><div class="ico">🧬</div><b>Compounds</b><small>রাসায়নিক সংকেত, নাম ও ধর্ম</small></button>
+  <button class="tile" onclick="openModule('reactions')"><div class="ico">⚡</div><b>Reactions</b><small>বিক্রিয়া ও সমীকরণ ব্যালেন্সিং</small></button>
+  <button class="tile" onclick="openModule('lab')"><div class="ico">🧪</div><b>Virtual Lab</b><small>নিরাপদ শিক্ষামূলক সিমুলেশন</small></button>
+  <button class="tile" onclick="openModule('calculator')"><div class="ico">🧮</div><b>Calculator</b><small>মোল, মোলার ভর ও কনভার্টার</small></button>
+  <button class="tile" onclick="openModule('quiz')"><div class="ico">🎯</div><b>Quiz & Test</b><small>নিজেকে যাচাই করো</small></button>
+  <button class="tile" onclick="openModule('glossary')"><div class="ico">📚</div><b>Glossary</b><small>বাংলা ও ইংরেজি Chemistry Dictionary</small></button>
+  <button class="tile" onclick="openModule('bookmarks')"><div class="ico">🔖</div><b>Bookmarks</b><small>সংরক্ষিত বিষয় ও History</small></button>
+ </section>
+ <p class="notice">ChemLab is an educational project. Virtual lab activities are simulations, not instructions for real-world experiments.</p>
+</main>
+
+<section class="content" id="module">
+ <button class="back" onclick="goHome()">← Dashboard</button>
+ <div class="eyebrow">CHEMLAB MODULE</div><h2 id="moduleTitle">Module</h2>
+ <div class="placeholder" id="moduleBody">এই মডিউলটি পরবর্তী ধাপে তৈরি করা হবে।</div>
+</section>
+</div>
+<nav class="bottom"><div class="nav">
+ <button class="active" data-nav="home" onclick="goHome()"><span>⌂</span>Home</button>
+ <button data-nav="periodic" onclick="openModule('periodic')"><span>⚛</span>Elements</button>
+ <button data-nav="lab" onclick="openModule('lab')"><span>⚗</span>Lab</button>
+ <button data-nav="quiz" onclick="openModule('quiz')"><span>▣</span>Quiz</button>
+ <button data-nav="bookmarks" onclick="openModule('bookmarks')"><span>♡</span>Saved</button>
+</div></nav>
+<script>
+let deferredPrompt=null;
+const installBtn=document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.textContent='⇩ Install';});
+installBtn.addEventListener('click',async()=>{
+ if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;}
+ else if(window.matchMedia('(display-mode: standalone)').matches){alert('ChemLab ইতিমধ্যে ইনস্টল করা আছে।');}
+ else{alert('ইনস্টল করতে: Chrome-এর ⋮ মেনু খুলে “Install app” অথবা “Add to Home screen” নির্বাচন করুন। ওয়েবসাইটটি HTTPS-এ প্রকাশিত থাকতে হবে।');}
+});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+const modules={
+ periodic:['Periodic Table','পরবর্তী ধাপে ১১৮টি মৌলের searchable periodic table, category color, atomic number, symbol, atomic mass এবং বিস্তারিত element profile যুক্ত হবে।'],
+ atom:['Atom Laboratory','পরবর্তী ধাপে proton, neutron, electron এবং shell configuration-এর interactive শিক্ষামূলক model যুক্ত হবে।'],
+ compounds:['Chemical Compounds','পরবর্তী ধাপে compound search, chemical formula, বাংলা/ইংরেজি নাম, molar mass ও বৈশিষ্ট্য যুক্ত হবে।'],
+ reactions:['Chemical Reactions','পরবর্তী ধাপে reaction types, equation balancing এবং উদাহরণ যুক্ত হবে।'],
+ lab:['Virtual Chemistry Lab','এখানে নিরাপদ, শিক্ষামূলক ভার্চুয়াল সিমুলেশন থাকবে। বাস্তব রাসায়নিক পরীক্ষা করার নির্দেশনা নয়।'],
+ calculator:['Chemistry Calculator','পরবর্তী ধাপে molar mass, mole, concentration ও unit conversion calculator যুক্ত হবে।'],
+ quiz:['Quiz & Test','পরবর্তী ধাপে topic-wise MCQ, score এবং progress tracking যুক্ত হবে।'],
+ glossary:['Chemistry Glossary','বাংলা-ইংরেজি রসায়ন শব্দকোষ তৈরি করা হবে।'],
+ bookmarks:['Bookmarks & History','তোমার সংরক্ষিত বিষয় ও সম্প্রতি দেখা মডিউল এখানে থাকবে।']
+};
+function openModule(id){const m=modules[id]||modules.periodic;document.getElementById('home').style.display='none';document.getElementById('module').classList.add('active');document.getElementById('moduleTitle').textContent=m[0];document.getElementById('moduleBody').textContent=m[1];document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===id));window.scrollTo(0,0);}
+function goHome(){document.getElementById('module').classList.remove('active');document.getElementById('home').style.display='block';document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav==='home'));window.scrollTo(0,0);}
+function searchApp(){const q=document.getElementById('globalSearch').value.trim();if(!q){document.getElementById('globalSearch').focus();return;}alert('“'+q+'” — Search database পরবর্তী ধাপে যুক্ত হবে।');}
+</script>
+</body></html>
