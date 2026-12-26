@@ -1,14 +1,15 @@
 
 {
-  "name": "Chemistry Lab",
-  "short_name": "Chem Lab",
+  "id": "./",
+  "name": "ChemLab - Chemistry Laboratory",
+  "short_name": "ChemLab",
   "description": "Explore the World of Chemistry",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F4FAFF",
-  "theme_color": "#EAF6FF",
+  "background_color": "#101827",
+  "theme_color": "#101827",
   "icons": [
     {
       "src": "./icon.svg",
