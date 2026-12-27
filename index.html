@@ -6,16 +6,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080D1B">
   <meta name="description" content="ChemLab - Futuristic Interactive Science Laboratory">
-  <title>ChemLab | Futuristic Science Lab</title>
+
+  <title>ChemLab | Future Science Lab</title>
 
   <link rel="manifest" href="./manifest.web">
   <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
 
   <!-- SPLASH SCREEN -->
   <div id="splashScreen">
     <div class="splash-content">
+
       <div class="atom-animation">
         <div class="nucleus"></div>
         <div class="orbit orbit-one"><span class="electron"></span></div>
@@ -31,11 +34,14 @@
       </div>
 
       <span class="loading-text">INITIALIZING SCIENCE LAB...</span>
+
     </div>
   </div>
 
+
   <!-- HEADER -->
   <header class="header">
+
     <div class="logo">
       <div class="main-logo">
         <span>⚛</span>
@@ -50,12 +56,15 @@
     <button id="installBtn" type="button">
       <span>⇩</span> Install App
     </button>
+
   </header>
+
 
   <main>
 
     <!-- HERO -->
     <section class="hero" id="heroSection">
+
       <div class="hero-glow"></div>
 
       <p class="welcome">WELCOME TO THE FUTURE OF SCIENCE</p>
@@ -75,31 +84,45 @@
         <span>🧬 MOLECULES</span>
         <span>⚗ CHEMISTRY</span>
       </div>
+
     </section>
+
 
     <!-- HOME SEARCH -->
     <section class="search-section" id="homeSearch">
+
       <div class="search-heading">
         <h3>⌕ Laboratory Search</h3>
-        <p>Find your science laboratory section</p>
+        <p>Search anything in your science laboratory</p>
       </div>
 
-      <input
-        type="search"
-        id="elementSearch"
-        placeholder="Search laboratory sections..."
-        autocomplete="off"
-      >
+      <div class="search-box">
+        <span>⌕</span>
+
+        <input
+          type="search"
+          id="elementSearch"
+          placeholder="Search elements, atoms, molecules..."
+          autocomplete="off"
+        >
+      </div>
+
     </section>
+
 
     <!-- DASHBOARD -->
     <section class="dashboard" id="dashboard">
 
       <div class="section-heading">
+
         <p class="section-label">DISCOVER • EXPLORE • LEARN</p>
+
         <h2>Explore Laboratory</h2>
+
         <p>Select a laboratory to begin your journey.</p>
+
       </div>
+
 
       <div class="card-grid">
 
@@ -111,6 +134,7 @@
           <span>Explore Laboratory ↗</span>
         </div>
 
+
         <div class="lab-card card-2" onclick="openPage('atom')">
           <div class="card-icon icon-atom">◉</div>
           <div class="card-number">LAB 02</div>
@@ -118,6 +142,7 @@
           <p>Explore the hidden world of atoms.</p>
           <span>Explore Laboratory ↗</span>
         </div>
+
 
         <div class="lab-card card-3" onclick="openPage('electron')">
           <div class="card-icon icon-electron">〰</div>
@@ -127,6 +152,7 @@
           <span>Explore Laboratory ↗</span>
         </div>
 
+
         <div class="lab-card card-4" onclick="openPage('compounds')">
           <div class="card-icon icon-compound">🧬</div>
           <div class="card-number">LAB 04</div>
@@ -134,6 +160,7 @@
           <p>Discover molecules and formulas.</p>
           <span>Explore Laboratory ↗</span>
         </div>
+
 
         <div class="lab-card card-5" onclick="openPage('acids')">
           <div class="card-icon icon-acid">⚗</div>
@@ -143,6 +170,7 @@
           <span>Explore Laboratory ↗</span>
         </div>
 
+
         <div class="lab-card card-6" onclick="openPage('reactions')">
           <div class="card-icon icon-reaction">✧</div>
           <div class="card-number">LAB 06</div>
@@ -150,6 +178,7 @@
           <p>Discover chemical transformations.</p>
           <span>Explore Laboratory ↗</span>
         </div>
+
 
         <div class="lab-card card-7" onclick="openPage('information')">
           <div class="card-icon icon-info">⌘</div>
@@ -160,14 +189,18 @@
         </div>
 
       </div>
+
     </section>
+
 
     <!-- DYNAMIC PAGE CONTENT -->
     <section id="pageContent" class="page-content">
 
       <div class="empty-lab">
         <div class="empty-lab-icon">⚛</div>
+
         <h2>Welcome to ChemLab</h2>
+
         <p>Select a laboratory section to begin exploring.</p>
       </div>
 
@@ -175,15 +208,22 @@
 
   </main>
 
+
   <!-- FOOTER -->
   <footer>
+
     <div class="footer-logo">⚛ ChemLab</div>
+
     <p>EXPLORE • LEARN • DISCOVER</p>
+
     <p>© 2026 ChemLab | Science Laboratory</p>
+
   </footer>
+
 
   <!-- INSTALL MESSAGE -->
   <div id="installMessage"></div>
+
 
   <script src="./app.js"></script>
 
