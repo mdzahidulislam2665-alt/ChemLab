@@ -663,3 +663,361 @@ input:focus-visible,
   background: var(--cyan);
   color: #06101C;
 }
+
+/* =========================================
+   CHEMLAB - ADVANCED SCIENCE UI
+========================================= */
+
+.page-top {
+  margin: 20px 0;
+  animation: fadeUp .5s ease;
+}
+
+.page-top h2 {
+  color: #5ee7ff;
+  font-size: 25px;
+  margin: 18px 0;
+}
+
+.back-btn {
+  background: linear-gradient(120deg,#06b6d4,#6366f1);
+  color: white;
+  border: 0;
+  padding: 11px 19px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.page-search input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px 18px;
+  border: 1px solid #256b83;
+  border-radius: 15px;
+  outline: none;
+  background: #111e32;
+  color: white;
+  font-size: 15px;
+  box-shadow: 0 0 18px #06b6d422;
+}
+
+.page-search input:focus {
+  border-color: #22d3ee;
+  box-shadow: 0 0 20px #22d3ee55;
+}
+
+/* ELEMENT GRID */
+
+.element-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(105px,1fr));
+  gap: 12px;
+}
+
+.element-card {
+  position: relative;
+  min-height: 115px;
+  padding: 12px 5px;
+  border: 1px solid #236078;
+  border-radius: 15px;
+  background: linear-gradient(145deg,#142d48,#101827);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.element-card:active {
+  transform: scale(.94);
+}
+
+.element-card strong {
+  color: #5ee7ff;
+  font-size: 29px;
+}
+
+.element-card span {
+  font-size: 12px;
+}
+
+.element-card small {
+  color: #9bb4ca;
+}
+
+/* ELEMENT DETAILS */
+
+.element-detail {
+  display: grid;
+  gap: 22px;
+  padding: 20px;
+  background: linear-gradient(145deg,#142c46,#0d1728);
+  border: 1px solid #28617a;
+  border-radius: 20px;
+}
+
+.element-symbol {
+  text-align: center;
+}
+
+.element-symbol h1 {
+  font-size: 65px;
+  color: #5ee7ff;
+  margin: 8px;
+  text-shadow: 0 0 25px #06b6d4;
+}
+
+/* ATOM MODEL */
+
+.atom-visual {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  margin: 20px auto;
+  display: grid;
+  place-items: center;
+}
+
+.nucleus {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle,#ffb86b,#e34a72);
+  color: white;
+  font-weight: bold;
+  z-index: 5;
+  box-shadow: 0 0 25px #ff6b8a;
+}
+
+.orbit {
+  position: absolute;
+  border: 1px solid #22d3ee99;
+  border-radius: 50%;
+  animation: atomSpin 7s linear infinite;
+}
+
+.orbit-1 {
+  width: 90px;
+  height: 90px;
+}
+
+.orbit-2 {
+  width: 145px;
+  height: 145px;
+  transform: rotate(60deg);
+}
+
+.orbit-3 {
+  width: 200px;
+  height: 200px;
+  transform: rotate(120deg);
+}
+
+.orbit span {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  color: #5ee7ff;
+  font-size: 11px;
+}
+
+@keyframes atomSpin {
+  to { rotate: 360deg; }
+}
+
+/* INFORMATION CARDS */
+
+.element-stats,
+.science-info,
+.config-card,
+.acid-card,
+.reaction-card,
+.info-card {
+  padding: 18px;
+  margin: 13px 0;
+  border: 1px solid #24546d;
+  border-radius: 17px;
+  background: linear-gradient(145deg,#142a43,#101827);
+  color: #e5f3ff;
+}
+
+.element-stats h3,
+.science-info h3,
+.config-card h3,
+.acid-card h3,
+.reaction-card h3,
+.info-card h3 {
+  color: #5ee7ff;
+  margin-top: 0;
+}
+
+.config-card strong,
+.acid-card strong {
+  display: block;
+  color: #c4a7ff;
+  overflow-wrap: anywhere;
+  margin-top: 10px;
+}
+
+/* MOLECULE GRID */
+
+.molecule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 16px;
+}
+
+.molecule-card {
+  overflow: hidden;
+  padding: 16px;
+  text-align: center;
+  border-radius: 19px;
+  border: 1px solid #285e7a;
+  background: linear-gradient(145deg,#152c48,#101827);
+  transition: .3s;
+}
+
+.molecule-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px #06b6d422;
+}
+
+.molecule-visual {
+  height: 160px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: radial-gradient(circle,#203e60,#101827);
+  margin-bottom: 15px;
+}
+
+.molecule-visual svg {
+  width: 100%;
+  max-width: 220px;
+  height: 150px;
+  overflow: visible;
+}
+
+.molecule-visual svg text {
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.molecule-card h3 {
+  color: #e8f8ff;
+  font-size: 17px;
+}
+
+.molecule-card p {
+  color: #a8bfd3;
+  font-size: 13px;
+}
+
+.molecule-formula {
+  display: inline-block;
+  color: #5ee7ff;
+  font-size: 23px;
+  margin: 8px;
+}
+
+.molecule-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.molecule-orb {
+  width: 95px;
+  height: 95px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  background: radial-gradient(circle at 30% 25%,#8b5cf6,#164e80 65%,#071525);
+  box-shadow: 0 0 35px #6366f177;
+  animation: orbFloat 3s ease-in-out infinite;
+}
+
+@keyframes orbFloat {
+  50% { transform: translateY(-9px) scale(1.04); }
+}
+
+/* REACTION EQUATION */
+
+.reaction-equation {
+  margin: 15px 0;
+  padding: 13px;
+  border-radius: 12px;
+  background: #071525;
+  color: #5ee7ff;
+  font-size: 20px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* NO RESULTS */
+
+.no-results {
+  text-align: center;
+  padding: 35px 15px;
+  border-radius: 15px;
+  background: #14263b;
+  color: #d8eaff;
+}
+
+.no-results h3 {
+  color: #5ee7ff;
+}
+
+/* ANIMATION */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+  .element-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 8px;
+  }
+
+  .element-card {
+    min-height: 100px;
+  }
+
+  .element-card strong {
+    font-size: 25px;
+  }
+
+  .molecule-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .element-detail {
+    padding: 13px;
+  }
+
+  .atom-visual {
+    transform: scale(.9);
+    margin: 5px auto;
+  }
+}
