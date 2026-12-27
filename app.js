@@ -1,409 +1,310 @@
 
-/* =========================================
-   CHEMLAB - FUTURISTIC SCIENCE LAB
-   APP.JS
-   Navigation + Search + 118 Elements
-   ========================================= */
+// ============================================
+// CHEMLAB - COMPLETE APP.JS
+// Futuristic Chemistry Learning Application
+// ============================================
 
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
 
-  console.log("ChemLab Science Laboratory Started");
+  const $ = id => document.getElementById(id);
 
-  const content = document.getElementById("pageContent");
-  const dashboard = document.getElementById("dashboard");
-  const hero = document.getElementById("heroSection");
-  const homeSearch = document.getElementById("homeSearch");
-  const globalSearch = document.getElementById("elementSearch");
-  const splash = document.getElementById("splashScreen");
-  const installBtn = document.getElementById("installBtn");
-  const installMessage = document.getElementById("installMessage");
+  const content = $("pageContent");
+  const dashboard = $("dashboard");
+  const hero = $("heroSection");
+  const homeSearch = $("homeSearch");
+  const elementSearch = $("elementSearch");
+  const splash = $("splashScreen");
+  const installBtn = $("installBtn");
+  const installMessage = $("installMessage");
 
-  let currentPage = "";
-  let deferredPrompt = null;
+  if (!content) return;
 
-  // =========================================
-  // 118 ELEMENT DATABASE
-  // Symbol | Name | Atomic Mass | Bengali Name
-  // =========================================
+  // ============================================
+  // ELEMENT DATABASE
+  // ============================================
 
-  const rawElements = `
-H|Hydrogen|1.008|হাইড্রোজেন
-He|Helium|4.0026|হিলিয়াম
-Li|Lithium|6.94|লিথিয়াম
-Be|Beryllium|9.0122|বেরিলিয়াম
-B|Boron|10.81|বোরন
-C|Carbon|12.011|কার্বন
-N|Nitrogen|14.007|নাইট্রোজেন
-O|Oxygen|15.999|অক্সিজেন
-F|Fluorine|18.998|ফ্লোরিন
-Ne|Neon|20.180|নিয়ন
-Na|Sodium|22.990|সোডিয়াম
-Mg|Magnesium|24.305|ম্যাগনেসিয়াম
-Al|Aluminium|26.982|অ্যালুমিনিয়াম
-Si|Silicon|28.085|সিলিকন
-P|Phosphorus|30.974|ফসফরাস
-S|Sulfur|32.06|সালফার
-Cl|Chlorine|35.45|ক্লোরিন
-Ar|Argon|39.948|আর্গন
-K|Potassium|39.098|পটাশিয়াম
-Ca|Calcium|40.078|ক্যালসিয়াম
-Sc|Scandium|44.956|স্ক্যান্ডিয়াম
-Ti|Titanium|47.867|টাইটানিয়াম
-V|Vanadium|50.942|ভ্যানাডিয়াম
-Cr|Chromium|51.996|ক্রোমিয়াম
-Mn|Manganese|54.938|ম্যাঙ্গানিজ
-Fe|Iron|55.845|লোহা
-Co|Cobalt|58.933|কোবাল্ট
-Ni|Nickel|58.693|নিকেল
-Cu|Copper|63.546|তামা
-Zn|Zinc|65.38|দস্তা
-Ga|Gallium|69.723|গ্যালিয়াম
-Ge|Germanium|72.630|জার্মেনিয়াম
-As|Arsenic|74.922|আর্সেনিক
-Se|Selenium|78.971|সেলেনিয়াম
-Br|Bromine|79.904|ব্রোমিন
-Kr|Krypton|83.798|ক্রিপ্টন
-Rb|Rubidium|85.468|রুবিডিয়াম
-Sr|Strontium|87.62|স্ট্রনশিয়াম
-Y|Yttrium|88.906|ইট্রিয়াম
-Zr|Zirconium|91.224|জিরকোনিয়াম
-Nb|Niobium|92.906|নিওবিয়াম
-Mo|Molybdenum|95.95|মলিবডেনাম
-Tc|Technetium|98|টেকনেশিয়াম
-Ru|Ruthenium|101.07|রুথেনিয়াম
-Rh|Rhodium|102.91|রোডিয়াম
-Pd|Palladium|106.42|প্যালাডিয়াম
-Ag|Silver|107.87|রূপা
-Cd|Cadmium|112.41|ক্যাডমিয়াম
-In|Indium|114.82|ইন্ডিয়াম
-Sn|Tin|118.71|টিন
-Sb|Antimony|121.76|অ্যান্টিমনি
-Te|Tellurium|127.60|টেলুরিয়াম
-I|Iodine|126.90|আয়োডিন
-Xe|Xenon|131.29|জেনন
-Cs|Caesium|132.91|সিজিয়াম
-Ba|Barium|137.33|বেরিয়াম
-La|Lanthanum|138.91|ল্যান্থানাম
-Ce|Cerium|140.12|সেরিয়াম
-Pr|Praseodymium|140.91|প্রাসিওডিমিয়াম
-Nd|Neodymium|144.24|নিওডিমিয়াম
-Pm|Promethium|145|প্রমিথিয়াম
-Sm|Samarium|150.36|সামারিয়াম
-Eu|Europium|151.96|ইউরোপিয়াম
-Gd|Gadolinium|157.25|গ্যাডোলিনিয়াম
-Tb|Terbium|158.93|টার্বিয়াম
-Dy|Dysprosium|162.50|ডিসপ্রোসিয়াম
-Ho|Holmium|164.93|হলমিয়াম
-Er|Erbium|167.26|এরবিয়াম
-Tm|Thulium|168.93|থুলিয়াম
-Yb|Ytterbium|173.05|ইটারবিয়াম
-Lu|Lutetium|174.97|লুটেশিয়াম
-Hf|Hafnium|178.49|হাফনিয়াম
-Ta|Tantalum|180.95|ট্যান্টালাম
-W|Tungsten|183.84|টাংস্টেন
-Re|Rhenium|186.21|রেনিয়াম
-Os|Osmium|190.23|অসমিয়াম
-Ir|Iridium|192.22|ইরিডিয়াম
-Pt|Platinum|195.08|প্লাটিনাম
-Au|Gold|196.97|সোনা
-Hg|Mercury|200.59|পারদ
-Tl|Thallium|204.38|থ্যালিয়াম
-Pb|Lead|207.2|সীসা
-Bi|Bismuth|208.98|বিসমাথ
-Po|Polonium|209|পোলোনিয়াম
-At|Astatine|210|অ্যাস্টাটিন
-Rn|Radon|222|রেডন
-Fr|Francium|223|ফ্রান্সিয়াম
-Ra|Radium|226|রেডিয়াম
-Ac|Actinium|227|অ্যাক্টিনিয়াম
-Th|Thorium|232.04|থোরিয়াম
-Pa|Protactinium|231.04|প্রোট্যাক্টিনিয়াম
-U|Uranium|238.03|ইউরেনিয়াম
-Np|Neptunium|237|নেপচুনিয়াম
-Pu|Plutonium|244|প্লুটোনিয়াম
-Am|Americium|243|আমেরিসিয়াম
-Cm|Curium|247|কিউরিয়াম
-Bk|Berkelium|247|বার্কেলিয়াম
-Cf|Californium|251|ক্যালিফোর্নিয়াম
-Es|Einsteinium|252|আইনস্টাইনিয়াম
-Fm|Fermium|257|ফার্মিয়াম
-Md|Mendelevium|258|মেন্ডেলেভিয়াম
-No|Nobelium|259|নোবেলিয়াম
-Lr|Lawrencium|266|লরেনসিয়াম
-Rf|Rutherfordium|267|রাদারফোর্ডিয়াম
-Db|Dubnium|268|ডাবনিয়াম
-Sg|Seaborgium|269|সিবর্গিয়াম
-Bh|Bohrium|270|বোহরিয়াম
-Hs|Hassium|277|হ্যাসিয়াম
-Mt|Meitnerium|278|মাইটনারিয়াম
-Ds|Darmstadtium|281|ডার্মস্টাডটিয়াম
-Rg|Roentgenium|282|রন্টজেনিয়াম
-Cn|Copernicium|285|কোপার্নিসিয়াম
-Nh|Nihonium|286|নিহোনিয়াম
-Fl|Flerovium|289|ফ্লেরোভিয়াম
-Mc|Moscovium|290|মস্কোভিয়াম
-Lv|Livermorium|293|লিভারমোরিয়াম
-Ts|Tennessine|294|টেনেসিন
-Og|Oganesson|294|ওগানেসন
-`.trim();
+  const rawElements = [
+    ["H","Hydrogen","হাইড্রোজেন",1,1.008,"Nonmetal"],
+    ["He","Helium","হিলিয়াম",2,4.0026,"Noble Gas"],
+    ["Li","Lithium","লিথিয়াম",3,6.94,"Alkali Metal"],
+    ["Be","Beryllium","বেরিলিয়াম",4,9.0122,"Alkaline Earth"],
+    ["B","Boron","বোরন",5,10.81,"Metalloid"],
+    ["C","Carbon","কার্বন",6,12.011,"Nonmetal"],
+    ["N","Nitrogen","নাইট্রোজেন",7,14.007,"Nonmetal"],
+    ["O","Oxygen","অক্সিজেন",8,15.999,"Nonmetal"],
+    ["F","Fluorine","ফ্লোরিন",9,18.998,"Halogen"],
+    ["Ne","Neon","নিয়ন",10,20.180,"Noble Gas"],
+    ["Na","Sodium","সোডিয়াম",11,22.990,"Alkali Metal"],
+    ["Mg","Magnesium","ম্যাগনেসিয়াম",12,24.305,"Alkaline Earth"],
+    ["Al","Aluminium","অ্যালুমিনিয়াম",13,26.982,"Post-transition Metal"],
+    ["Si","Silicon","সিলিকন",14,28.085,"Metalloid"],
+    ["P","Phosphorus","ফসফরাস",15,30.974,"Nonmetal"],
+    ["S","Sulfur","সালফার",16,32.06,"Nonmetal"],
+    ["Cl","Chlorine","ক্লোরিন",17,35.45,"Halogen"],
+    ["Ar","Argon","আর্গন",18,39.948,"Noble Gas"],
+    ["K","Potassium","পটাশিয়াম",19,39.098,"Alkali Metal"],
+    ["Ca","Calcium","ক্যালসিয়াম",20,40.078,"Alkaline Earth"],
+    ["Sc","Scandium","স্ক্যান্ডিয়াম",21,44.956,"Transition Metal"],
+    ["Ti","Titanium","টাইটানিয়াম",22,47.867,"Transition Metal"],
+    ["V","Vanadium","ভ্যানাডিয়াম",23,50.942,"Transition Metal"],
+    ["Cr","Chromium","ক্রোমিয়াম",24,51.996,"Transition Metal"],
+    ["Mn","Manganese","ম্যাঙ্গানিজ",25,54.938,"Transition Metal"],
+    ["Fe","Iron","লোহা",26,55.845,"Transition Metal"],
+    ["Co","Cobalt","কোবাল্ট",27,58.933,"Transition Metal"],
+    ["Ni","Nickel","নিকেল",28,58.693,"Transition Metal"],
+    ["Cu","Copper","তামা",29,63.546,"Transition Metal"],
+    ["Zn","Zinc","দস্তা",30,65.38,"Transition Metal"],
+    ["Ga","Gallium","গ্যালিয়াম",31,69.723,"Post-transition Metal"],
+    ["Ge","Germanium","জার্মেনিয়াম",32,72.630,"Metalloid"],
+    ["As","Arsenic","আর্সেনিক",33,74.922,"Metalloid"],
+    ["Se","Selenium","সেলেনিয়াম",34,78.971,"Nonmetal"],
+    ["Br","Bromine","ব্রোমিন",35,79.904,"Halogen"],
+    ["Kr","Krypton","ক্রিপটন",36,83.798,"Noble Gas"],
+    ["Rb","Rubidium","রুবিডিয়াম",37,85.468,"Alkali Metal"],
+    ["Sr","Strontium","স্ট্রনশিয়াম",38,87.62,"Alkaline Earth"],
+    ["Y","Yttrium","ইট্রিয়াম",39,88.906,"Transition Metal"],
+    ["Zr","Zirconium","জিরকোনিয়াম",40,91.224,"Transition Metal"],
+    ["Nb","Niobium","নাইওবিয়াম",41,92.906,"Transition Metal"],
+    ["Mo","Molybdenum","মলিবডেনাম",42,95.95,"Transition Metal"],
+    ["Tc","Technetium","টেকনেশিয়াম",43,98,"Transition Metal"],
+    ["Ru","Ruthenium","রুথেনিয়াম",44,101.07,"Transition Metal"],
+    ["Rh","Rhodium","রোডিয়াম",45,102.91,"Transition Metal"],
+    ["Pd","Palladium","প্যালাডিয়াম",46,106.42,"Transition Metal"],
+    ["Ag","Silver","রূপা",47,107.87,"Transition Metal"],
+    ["Cd","Cadmium","ক্যাডমিয়াম",48,112.41,"Transition Metal"],
+    ["In","Indium","ইন্ডিয়াম",49,114.82,"Post-transition Metal"],
+    ["Sn","Tin","টিন",50,118.71,"Post-transition Metal"],
+    ["Sb","Antimony","অ্যান্টিমনি",51,121.76,"Metalloid"],
+    ["Te","Tellurium","টেলুরিয়াম",52,127.60,"Metalloid"],
+    ["I","Iodine","আয়োডিন",53,126.90,"Halogen"],
+    ["Xe","Xenon","জেনন",54,131.29,"Noble Gas"],
+    ["Cs","Cesium","সিজিয়াম",55,132.91,"Alkali Metal"],
+    ["Ba","Barium","বেরিয়াম",56,137.33,"Alkaline Earth"],
+    ["La","Lanthanum","ল্যান্থানাম",57,138.91,"Lanthanide"],
+    ["Ce","Cerium","সেরিয়াম",58,140.12,"Lanthanide"],
+    ["Pr","Praseodymium","প্রাসিওডিমিয়াম",59,140.91,"Lanthanide"],
+    ["Nd","Neodymium","নিওডিমিয়াম",60,144.24,"Lanthanide"],
+    ["Pm","Promethium","প্রমিথিয়াম",61,145,"Lanthanide"],
+    ["Sm","Samarium","সামারিয়াম",62,150.36,"Lanthanide"],
+    ["Eu","Europium","ইউরোপিয়াম",63,151.96,"Lanthanide"],
+    ["Gd","Gadolinium","গ্যাডোলিনিয়াম",64,157.25,"Lanthanide"],
+    ["Tb","Terbium","টার্বিয়াম",65,158.93,"Lanthanide"],
+    ["Dy","Dysprosium","ডিসপ্রোসিয়াম",66,162.50,"Lanthanide"],
+    ["Ho","Holmium","হলমিয়াম",67,164.93,"Lanthanide"],
+    ["Er","Erbium","আরবিয়াম",68,167.26,"Lanthanide"],
+    ["Tm","Thulium","থুলিয়াম",69,168.93,"Lanthanide"],
+    ["Yb","Ytterbium","ইটারবিয়াম",70,173.05,"Lanthanide"],
+    ["Lu","Lutetium","লুটেশিয়াম",71,174.97,"Lanthanide"],
+    ["Hf","Hafnium","হাফনিয়াম",72,178.49,"Transition Metal"],
+    ["Ta","Tantalum","ট্যান্টালাম",73,180.95,"Transition Metal"],
+    ["W","Tungsten","টাংস্টেন",74,183.84,"Transition Metal"],
+    ["Re","Rhenium","রেনিয়াম",75,186.21,"Transition Metal"],
+    ["Os","Osmium","অসমিয়াম",76,190.23,"Transition Metal"],
+    ["Ir","Iridium","ইরিডিয়াম",77,192.22,"Transition Metal"],
+    ["Pt","Platinum","প্লাটিনাম",78,195.08,"Transition Metal"],
+    ["Au","Gold","সোনা",79,196.97,"Transition Metal"],
+    ["Hg","Mercury","পারদ",80,200.59,"Transition Metal"],
+    ["Tl","Thallium","থ্যালিয়াম",81,204.38,"Post-transition Metal"],
+    ["Pb","Lead","সীসা",82,207.2,"Post-transition Metal"],
+    ["Bi","Bismuth","বিসমাথ",83,208.98,"Post-transition Metal"],
+    ["Po","Polonium","পোলোনিয়াম",84,209,"Metalloid"],
+    ["At","Astatine","অ্যাস্টাটিন",85,210,"Halogen"],
+    ["Rn","Radon","রেডন",86,222,"Noble Gas"],
+    ["Fr","Francium","ফ্রান্সিয়াম",87,223,"Alkali Metal"],
+    ["Ra","Radium","রেডিয়াম",88,226,"Alkaline Earth"],
+    ["Ac","Actinium","অ্যাক্টিনিয়াম",89,227,"Actinide"],
+    ["Th","Thorium","থোরিয়াম",90,232.04,"Actinide"],
+    ["Pa","Protactinium","প্রোট্যাক্টিনিয়াম",91,231.04,"Actinide"],
+    ["U","Uranium","ইউরেনিয়াম",92,238.03,"Actinide"],
+    ["Np","Neptunium","নেপচুনিয়াম",93,237,"Actinide"],
+    ["Pu","Plutonium","প্লুটোনিয়াম",94,244,"Actinide"],
+    ["Am","Americium","আমেরিসিয়াম",95,243,"Actinide"],
+    ["Cm","Curium","কিউরিয়াম",96,247,"Actinide"],
+    ["Bk","Berkelium","বার্কেলিয়াম",97,247,"Actinide"],
+    ["Cf","Californium","ক্যালিফোর্নিয়াম",98,251,"Actinide"],
+    ["Es","Einsteinium","আইনস্টাইনিয়াম",99,252,"Actinide"],
+    ["Fm","Fermium","ফার্মিয়াম",100,257,"Actinide"],
+    ["Md","Mendelevium","মেন্ডেলিভিয়াম",101,258,"Actinide"],
+    ["No","Nobelium","নোবেলিয়াম",102,259,"Actinide"],
+    ["Lr","Lawrencium","লরেন্সিয়াম",103,266,"Actinide"],
+    ["Rf","Rutherfordium","রাদারফোর্ডিয়াম",104,267,"Transition Metal"],
+    ["Db","Dubnium","ডাবনিয়াম",105,268,"Transition Metal"],
+    ["Sg","Seaborgium","সিবর্গিয়াম",106,269,"Transition Metal"],
+    ["Bh","Bohrium","বোরিয়াম",107,270,"Transition Metal"],
+    ["Hs","Hassium","হ্যাসিয়াম",108,277,"Transition Metal"],
+    ["Mt","Meitnerium","মাইটনারিয়াম",109,278,"Unknown"],
+    ["Ds","Darmstadtium","ডার্মস্টাডটিয়াম",110,281,"Unknown"],
+    ["Rg","Roentgenium","রন্টজেনিয়াম",111,282,"Unknown"],
+    ["Cn","Copernicium","কোপার্নিসিয়াম",112,285,"Transition Metal"],
+    ["Nh","Nihonium","নিহোনিয়াম",113,286,"Unknown"],
+    ["Fl","Flerovium","ফ্লেরোভিয়াম",114,289,"Unknown"],
+    ["Mc","Moscovium","মস্কোভিয়াম",115,290,"Unknown"],
+    ["Lv","Livermorium","লিভারমোরিয়াম",116,293,"Unknown"],
+    ["Ts","Tennessine","টেনেসিন",117,294,"Halogen"],
+    ["Og","Oganesson","ওগানেসন",118,294,"Noble Gas"]
+  ];
 
-  const elements = rawElements.split("\n").map((line, index) => {
-    const [symbol, name, mass, bn] = line.split("|");
+  const elements = rawElements.map(e => ({
+    symbol:e[0], name:e[1], bn:e[2],
+    number:e[3], mass:e[4], category:e[5]
+  }));
 
-    return {
-      number: index + 1,
-      symbol,
-      name,
-      mass,
-      bn
-    };
-  });
-
-  // =========================================
-  // COMPOUNDS DATABASE
-  // =========================================
+  // ============================================
+  // COMPOUNDS
+  // ============================================
 
   const compounds = [
-    ["H2O","Water","পানি","18.015","জীবনের জন্য অপরিহার্য যৌগ।"],
-    ["NaCl","Sodium Chloride","সোডিয়াম ক্লোরাইড","58.44","সাধারণ খাবার লবণ।"],
-    ["CO2","Carbon Dioxide","কার্বন ডাই-অক্সাইড","44.01","উদ্ভিদের সালোকসংশ্লেষণে ব্যবহৃত হয়।"],
-    ["NH3","Ammonia","অ্যামোনিয়া","17.03","একটি নাইট্রোজেনযুক্ত যৌগ।"],
-    ["CH4","Methane","মিথেন","16.04","প্রাকৃতিক গ্যাসের প্রধান উপাদান।"],
-    ["H2SO4","Sulfuric Acid","সালফিউরিক অ্যাসিড","98.08","শক্তিশালী খনিজ অ্যাসিড।"],
-    ["HCl","Hydrochloric Acid","হাইড্রোক্লোরিক অ্যাসিড","36.46","গ্যাস্ট্রিক রসে উপস্থিত থাকে।"],
-    ["HNO3","Nitric Acid","নাইট্রিক অ্যাসিড","63.01","একটি শক্তিশালী খনিজ অ্যাসিড।"],
-    ["NaOH","Sodium Hydroxide","সোডিয়াম হাইড্রোক্সাইড","40.00","একটি শক্তিশালী ক্ষার।"],
-    ["KOH","Potassium Hydroxide","পটাশিয়াম হাইড্রোক্সাইড","56.11","একটি শক্তিশালী ক্ষার।"],
-    ["CaCO3","Calcium Carbonate","ক্যালসিয়াম কার্বনেট","100.09","চুনাপাথরের প্রধান উপাদান।"],
-    ["NaHCO3","Sodium Bicarbonate","সোডিয়াম বাইকার্বনেট","84.01","বেকিং সোডা নামে পরিচিত।"],
-    ["C6H12O6","Glucose","গ্লুকোজ","180.16","একটি সরল শর্করা।"],
-    ["C2H5OH","Ethanol","ইথানল","46.07","একটি জৈব অ্যালকোহল।"],
-    ["H2O2","Hydrogen Peroxide","হাইড্রোজেন পারঅক্সাইড","34.01","একটি পারঅক্সাইড যৌগ।"],
-    ["CaO","Calcium Oxide","ক্যালসিয়াম অক্সাইড","56.08","পোড়া চুন নামে পরিচিত।"],
-    ["CO","Carbon Monoxide","কার্বন মনোক্সাইড","28.01","বিষাক্ত গ্যাস।"],
-    ["SO2","Sulfur Dioxide","সালফার ডাই-অক্সাইড","64.07","একটি বর্ণহীন গ্যাস।"],
-    ["MgO","Magnesium Oxide","ম্যাগনেসিয়াম অক্সাইড","40.30","একটি ধাতব অক্সাইড।"],
-    ["KNO3","Potassium Nitrate","পটাশিয়াম নাইট্রেট","101.10","একটি আয়নিক যৌগ।"]
-  ];
+    ["H2O","Water","পানি","18.015"],
+    ["NaCl","Sodium Chloride","সোডিয়াম ক্লোরাইড","58.44"],
+    ["CO2","Carbon Dioxide","কার্বন ডাই-অক্সাইড","44.01"],
+    ["NH3","Ammonia","অ্যামোনিয়া","17.03"],
+    ["CH4","Methane","মিথেন","16.04"],
+    ["H2SO4","Sulfuric Acid","সালফিউরিক অ্যাসিড","98.08"],
+    ["HCl","Hydrochloric Acid","হাইড্রোক্লোরিক অ্যাসিড","36.46"],
+    ["HNO3","Nitric Acid","নাইট্রিক অ্যাসিড","63.01"],
+    ["NaOH","Sodium Hydroxide","সোডিয়াম হাইড্রোক্সাইড","40.00"],
+    ["KOH","Potassium Hydroxide","পটাশিয়াম হাইড্রোক্সাইড","56.11"],
+    ["CaCO3","Calcium Carbonate","ক্যালসিয়াম কার্বনেট","100.09"],
+    ["NaHCO3","Sodium Bicarbonate","সোডিয়াম বাইকার্বনেট","84.01"],
+    ["C6H12O6","Glucose","গ্লুকোজ","180.16"],
+    ["C2H5OH","Ethanol","ইথানল","46.07"],
+    ["H2O2","Hydrogen Peroxide","হাইড্রোজেন পারঅক্সাইড","34.01"],
+    ["CaO","Calcium Oxide","ক্যালসিয়াম অক্সাইড","56.08"],
+    ["CO","Carbon Monoxide","কার্বন মনোক্সাইড","28.01"],
+    ["SO2","Sulfur Dioxide","সালফার ডাই-অক্সাইড","64.07"],
+    ["MgO","Magnesium Oxide","ম্যাগনেসিয়াম অক্সাইড","40.30"],
+    ["KNO3","Potassium Nitrate","পটাশিয়াম নাইট্রেট","101.10"]
+  ].map(c => ({
+    formula:c[0], name:c[1], bn:c[2], mass:c[3]
+  }));
 
   const acids = [
-    ["HCl","Hydrochloric Acid","হাইড্রোক্লোরিক অ্যাসিড","Strong"],
-    ["H2SO4","Sulfuric Acid","সালফিউরিক অ্যাসিড","Strong"],
-    ["HNO3","Nitric Acid","নাইট্রিক অ্যাসিড","Strong"],
-    ["CH3COOH","Acetic Acid","অ্যাসিটিক অ্যাসিড","Weak"],
-    ["H2CO3","Carbonic Acid","কার্বনিক অ্যাসিড","Weak"],
-    ["H3PO4","Phosphoric Acid","ফসফরিক অ্যাসিড","Weak"],
-    ["HCOOH","Formic Acid","ফর্মিক অ্যাসিড","Weak"],
-    ["NaOH","Sodium Hydroxide","সোডিয়াম হাইড্রোক্সাইড","Strong Base"],
-    ["KOH","Potassium Hydroxide","পটাশিয়াম হাইড্রোক্সাইড","Strong Base"],
-    ["Ca(OH)2","Calcium Hydroxide","ক্যালসিয়াম হাইড্রোক্সাইড","Base"],
-    ["NH4OH","Ammonium Hydroxide","অ্যামোনিয়াম হাইড্রোক্সাইড","Weak Base"]
-  ];
+    ["HCl","Hydrochloric Acid","হাইড্রোক্লোরিক অ্যাসিড"],
+    ["H2SO4","Sulfuric Acid","সালফিউরিক অ্যাসিড"],
+    ["HNO3","Nitric Acid","নাইট্রিক অ্যাসিড"],
+    ["CH3COOH","Acetic Acid","অ্যাসিটিক অ্যাসিড"],
+    ["H2CO3","Carbonic Acid","কার্বনিক অ্যাসিড"],
+    ["H3PO4","Phosphoric Acid","ফসফরিক অ্যাসিড"],
+    ["HCOOH","Formic Acid","ফর্মিক অ্যাসিড"]
+  ].map(a => ({formula:a[0],name:a[1],bn:a[2]}));
 
   const reactions = [
-    ["Combination","সংযোজন বিক্রিয়া","A + B → AB","দুই বা ততোধিক পদার্থ যুক্ত হয়ে একটি নতুন পদার্থ তৈরি করে।"],
-    ["Decomposition","বিয়োজন বিক্রিয়া","AB → A + B","একটি যৌগ ভেঙে একাধিক পদার্থ তৈরি হয়।"],
-    ["Displacement","প্রতিস্থাপন বিক্রিয়া","A + BC → AC + B","একটি মৌল অন্য মৌলকে প্রতিস্থাপন করে।"],
-    ["Double Displacement","দ্বি-প্রতিস্থাপন","AB + CD → AD + CB","দুটি যৌগের আয়নের বিনিময় ঘটে।"],
-    ["Combustion","দহন বিক্রিয়া","Fuel + O2 → Products","অক্সিজেনের সঙ্গে বিক্রিয়ায় শক্তি নির্গত হয়।"],
-    ["Neutralization","প্রশমন বিক্রিয়া","Acid + Base → Salt + Water","অ্যাসিড ও ক্ষারের বিক্রিয়ায় লবণ ও পানি তৈরি হয়।"],
-    ["Oxidation","জারণ বিক্রিয়া","Loss of electrons","ইলেকট্রন ত্যাগের প্রক্রিয়া।"],
-    ["Reduction","বিজারণ বিক্রিয়া","Gain of electrons","ইলেকট্রন গ্রহণের প্রক্রিয়া।"]
+    ["Combination","A + B → AB","দুই বা ততোধিক পদার্থ যুক্ত হয়ে একটি পদার্থ তৈরি হয়।"],
+    ["Decomposition","AB → A + B","একটি যৌগ ভেঙে একাধিক পদার্থ তৈরি হয়।"],
+    ["Displacement","A + BC → AC + B","একটি মৌল অন্য মৌলকে প্রতিস্থাপন করে।"],
+    ["Double Displacement","AB + CD → AD + CB","দুটি যৌগের আয়ন বিনিময় হয়।"],
+    ["Combustion","Fuel + O₂ → Products","অক্সিজেনের সঙ্গে বিক্রিয়ায় শক্তি নির্গত হয়।"],
+    ["Neutralization","Acid + Base → Salt + Water","অম্ল ও ক্ষার বিক্রিয়া করে লবণ ও পানি তৈরি করে।"],
+    ["Oxidation","Loss of electrons","ইলেকট্রন ত্যাগ বা জারণ সংখ্যা বৃদ্ধি।"],
+    ["Reduction","Gain of electrons","ইলেকট্রন গ্রহণ বা জারণ সংখ্যা হ্রাস।"]
   ];
 
-  // =========================================
-  // ELEMENT CATEGORY
-  // =========================================
+  // ============================================
+  // HELPERS
+  // ============================================
 
-  function getCategory(n) {
-    if ([1,2,6,7,8,9,10,15,16,17,18,34,35,36,53,54,85,86,117,118].includes(n))
-      return "Nonmetal";
+  const normalize = value =>
+    String(value || "").toLowerCase().trim();
 
-    if ([3,11,19,37,55,87].includes(n))
-      return "Alkali Metal";
+  const escapeHTML = value =>
+    String(value).replace(/[&<>"']/g, char => ({
+      "&":"&amp;", "<":"&lt;", ">":"&gt;",
+      '"':"&quot;", "'":"&#039;"
+    })[char]);
 
-    if ([4,12,20,38,56,88].includes(n))
-      return "Alkaline Earth";
-
-    if (n >= 57 && n <= 71)
-      return "Lanthanide";
-
-    if (n >= 89 && n <= 103)
-      return "Actinide";
-
-    if ([5,14,32,33,51,52].includes(n))
-      return "Metalloid";
-
-    if ([13,31,49,50,81,82,83,84].includes(n))
-      return "Post-transition Metal";
-
-    if (n >= 104 && n <= 112)
-      return "Transition Metal";
-
-    if ([21,22,23,24,25,26,27,28,29,30,39,40,41,42,43,44,45,46,47,48,72,73,74,75,76,77,78,79,80].includes(n))
-      return "Transition Metal";
-
-    return "Unknown";
+  function showMessage(message) {
+    if (!installMessage) return;
+    installMessage.textContent = message;
+    installMessage.classList.add("show");
+    setTimeout(() => installMessage.classList.remove("show"), 3000);
   }
 
-  // =========================================
-  // ELECTRON CONFIGURATION
-  // Simplified Madelung filling model
-  // =========================================
+  function noResults() {
+    return `<div class="no-results">
+      <h3>কোনো তথ্য পাওয়া যায়নি</h3>
+      <p>অন্য নাম বা Formula দিয়ে খুঁজে দেখুন।</p>
+    </div>`;
+  }
 
-  function getElectronConfig(z) {
+  function getShells(number) {
+    const capacities = [2,8,18,32,32,18,8];
+    const shells = [];
+    let remaining = number;
+
+    for (const capacity of capacities) {
+      if (remaining <= 0) break;
+      const count = Math.min(remaining,capacity);
+      shells.push(count);
+      remaining -= count;
+    }
+    return shells;
+  }
+
+  function getElectronConfig(n) {
     const orbitals = [
-      [1,"s",2],[2,"s",2],[2,"p",6],
-      [3,"s",2],[3,"p",6],[4,"s",2],
-      [3,"d",10],[4,"p",6],[5,"s",2],
-      [4,"d",10],[5,"p",6],[6,"s",2],
-      [4,"f",14],[5,"d",10],[6,"p",6],
-      [7,"s",2],[5,"f",14],[6,"d",10],
-      [7,"p",6]
+      ["1s",2],["2s",2],["2p",6],["3s",2],
+      ["3p",6],["4s",2],["3d",10],["4p",6],
+      ["5s",2],["4d",10],["5p",6],["6s",2],
+      ["4f",14],["5d",10],["6p",6],["7s",2],
+      ["5f",14],["6d",10],["7p",6]
     ];
 
-    let remaining = z;
+    let left = n;
     const result = [];
 
-    for (const [level, orbital, capacity] of orbitals) {
-      if (remaining <= 0) break;
-
-      const electrons = Math.min(remaining, capacity);
-      result.push(`${level}${orbital}${electrons}`);
-      remaining -= electrons;
+    for (const [orbital,capacity] of orbitals) {
+      if (!left) break;
+      const count = Math.min(left,capacity);
+      result.push(orbital + count);
+      left -= count;
     }
-
     return result.join(" ");
   }
 
-  function getShells(z) {
-    const orbitals = [
-      [1,0,2],[2,0,2],[2,1,6],
-      [3,0,2],[3,1,6],[4,0,2],
-      [3,2,10],[4,1,6],[5,0,2],
-      [4,2,10],[5,1,6],[6,0,2],
-      [4,3,14],[5,2,10],[6,1,6],
-      [7,0,2],[5,3,14],[6,2,10],
-      [7,1,6]
-    ];
-
-    const shells = [0,0,0,0,0,0,0];
-    let remaining = z;
-
-    for (const [level, orbital, capacity] of orbitals) {
-      if (remaining <= 0) break;
-
-      const amount = Math.min(remaining, capacity);
-      shells[level - 1] += amount;
-      remaining -= amount;
-    }
-
-    return shells.filter(n => n > 0);
-  }
-
-  // =========================================
-  // COMMON ELEMENT DETAILS
-  // =========================================
-
-  const uses = {
-    H: "জ্বালানি গবেষণা, পানি ও রাসায়নিক শিল্পে গুরুত্বপূর্ণ।",
-    He: "বেলুন, ক্রায়োজেনিক গবেষণা ও বিশেষ গ্যাস মিশ্রণে ব্যবহৃত হয়।",
-    C: "জীবদেহ, জ্বালানি, গ্রাফাইট ও হীরার গুরুত্বপূর্ণ উপাদান।",
-    N: "সার ও বিভিন্ন রাসায়নিক শিল্পে ব্যবহৃত হয়।",
-    O: "শ্বসন ও চিকিৎসাক্ষেত্রে গুরুত্বপূর্ণ।",
-    Na: "সোডিয়াম যৌগ ও রাসায়নিক শিল্পে ব্যবহৃত হয়।",
-    Mg: "হালকা ধাতু ও সংকর ধাতু তৈরিতে ব্যবহৃত হয়।",
-    Al: "বিমান, প্যাকেজিং ও নির্মাণশিল্পে ব্যবহৃত হয়।",
-    Si: "কম্পিউটার চিপ ও সোলার সেলে ব্যবহৃত হয়।",
-    S: "সালফিউরিক অ্যাসিড তৈরিতে ব্যবহৃত হয়।",
-    Cl: "পানি শোধন ও বিভিন্ন রাসায়নিক শিল্পে ব্যবহৃত হয়।",
-    Ca: "হাড়, দাঁত ও চুনাপাথরের গুরুত্বপূর্ণ উপাদান।",
-    Fe: "ইস্পাত ও নির্মাণশিল্পের গুরুত্বপূর্ণ ধাতু।",
-    Cu: "বৈদ্যুতিক তার ও তড়িৎ পরিবাহীতে ব্যবহৃত হয়।",
-    Zn: "ধাতুতে সুরক্ষামূলক প্রলেপ দিতে ব্যবহৃত হয়।",
-    Ag: "গয়না, ইলেকট্রনিক্স ও বিশেষ আবরণে ব্যবহৃত হয়।",
-    Au: "গয়না ও ইলেকট্রনিক্সে ব্যবহৃত হয়।",
-    Hg: "বিশেষ বৈজ্ঞানিক যন্ত্রে ঐতিহাসিকভাবে ব্যবহৃত হয়েছে।",
-    Pb: "ব্যাটারি ও কিছু শিল্পক্ষেত্রে ব্যবহৃত হয়।",
-    U: "পারমাণবিক শক্তি উৎপাদনে ব্যবহৃত হয়।"
-  };
-
-  // =========================================
-  // SEARCH NORMALIZATION
-  // =========================================
-
-  function normalize(value) {
-    return String(value || "")
-      .toLowerCase()
-      .replace(/\s+/g, "")
-      .trim();
-  }
-
-  function noResults(query) {
-    return `
-      <div class="empty-lab">
-        <div class="empty-lab-icon">⌕</div>
-        <h2>No Results Found</h2>
-        <p>"${escapeHTML(query)}" এর কোনো তথ্য পাওয়া যায়নি।</p>
-      </div>
-    `;
-  }
-
-  function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-      "&":"&amp;",
-      "<":"&lt;",
-      ">":"&gt;",
-      '"':"&quot;",
-      "'":"&#39;"
-    })[char]);
-  }
-
-  // =========================================
+  // ============================================
   // SPLASH SCREEN
-  // =========================================
+  // ============================================
 
   function hideSplash() {
     if (splash) {
       splash.classList.add("hide");
+      setTimeout(() => {
+        splash.style.display = "none";
+      }, 700);
     }
   }
 
   window.addEventListener("load", () => {
-    setTimeout(hideSplash, 1700);
+    setTimeout(hideSplash, 1200);
   });
 
-  setTimeout(hideSplash, 4500);
+  setTimeout(hideSplash, 4000);
 
-  // =========================================
+  // ============================================
   // INSTALL APP
-  // =========================================
+  // ============================================
+
+  let deferredPrompt = null;
 
   window.addEventListener("beforeinstallprompt", event => {
     event.preventDefault();
     deferredPrompt = event;
-
-    if (installBtn) {
-      installBtn.style.display = "block";
-    }
+    if (installBtn) installBtn.style.display = "block";
   });
 
   if (installBtn) {
     installBtn.addEventListener("click", async () => {
       if (!deferredPrompt) {
-        showMessage(
-          "Install করতে Chrome-এর menu থেকে Add to Home Screen ব্যবহার করুন।"
-        );
+        showMessage("Chrome Menu থেকে Add to Home Screen নির্বাচন করুন।");
         return;
       }
 
       deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
 
-      const result = await deferredPrompt.userChoice;
-
-      if (result.outcome === "accepted") {
-        showMessage("ChemLab Install করা হয়েছে!");
+      if (choice.outcome === "accepted") {
+        showMessage("App install করা হচ্ছে!");
       }
 
       deferredPrompt = null;
@@ -411,645 +312,453 @@ Og|Oganesson|294|ওগানেসন
   }
 
   window.addEventListener("appinstalled", () => {
-    showMessage("Welcome to ChemLab!");
+    showMessage("ChemLab সফলভাবে Install হয়েছে!");
+    if (installBtn) installBtn.style.display = "none";
   });
 
-  function showMessage(message) {
-    if (!installMessage) return;
-
-    installMessage.textContent = message;
-
-    setTimeout(() => {
-      installMessage.textContent = "";
-    }, 3500);
-  }
-
-  // =========================================
-  // PAGE NAVIGATION
-  // =========================================
+  // ============================================
+  // NAVIGATION
+  // ============================================
 
   const pages = {
-    periodic: {
-      title: "Periodic Table",
-      subtitle: "Explore all 118 chemical elements",
-      icon: "⚛",
-      placeholder: "Search element: Hydrogen, H, 1, হাইড্রোজেন..."
-    },
-
-    atom: {
-      title: "Atomic Structure",
-      subtitle: "Explore protons, neutrons and electrons",
-      icon: "◉",
-      placeholder: "Search atom by name or atomic number..."
-    },
-
-    electron: {
-      title: "Electron Configuration",
-      subtitle: "Explore electron arrangements",
-      icon: "〰",
-      placeholder: "Search electron configuration..."
-    },
-
-    compounds: {
-      title: "Chemical Compounds",
-      subtitle: "Discover chemical formulas and compounds",
-      icon: "🧬",
-      placeholder: "Search H2O, NaCl, Water, পানি..."
-    },
-
-    acids: {
-      title: "Acids & Bases",
-      subtitle: "Explore acids, bases and their properties",
-      icon: "⚗",
-      placeholder: "Search acid, base or chemical formula..."
-    },
-
-    reactions: {
-      title: "Chemical Reactions",
-      subtitle: "Discover chemical reaction types",
-      icon: "✧",
-      placeholder: "Search reaction name..."
-    },
-
-    information: {
-      title: "Information Center",
-      subtitle: "Learn about ChemLab",
-      icon: "⌘",
-      placeholder: "Search ChemLab information..."
-    }
+    periodic:"Periodic Table",
+    atom:"Atomic Structure",
+    electron:"Electron Configuration",
+    compounds:"Chemical Compounds",
+    acids:"Acids & Bases",
+    reactions:"Chemical Reactions",
+    information:"About ChemLab"
   };
 
   window.openPage = function(page) {
     if (!pages[page]) return;
-
-    currentPage = page;
 
     if (dashboard) dashboard.style.display = "none";
     if (hero) hero.style.display = "none";
     if (homeSearch) homeSearch.style.display = "none";
 
     content.style.display = "block";
-
     renderPage(page);
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
+    window.scrollTo({top:0,behavior:"smooth"});
   };
 
   window.goHome = function() {
-    currentPage = "";
-
+    content.innerHTML = "";
     content.style.display = "none";
 
-    if (dashboard) dashboard.style.display = "block";
-    if (hero) hero.style.display = "block";
-    if (homeSearch) homeSearch.style.display = "block";
+    if (dashboard) dashboard.style.display = "";
+    if (hero) hero.style.display = "";
+    if (homeSearch) homeSearch.style.display = "";
 
-    if (globalSearch) globalSearch.value = "";
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
+    window.scrollTo({top:0,behavior:"smooth"});
   };
 
-  // =========================================
-  // PAGE TEMPLATE
-  // =========================================
-
   function renderPage(page) {
-    const data = pages[page];
-
     content.innerHTML = `
       <div class="page-top">
-
-        <button class="back-button" onclick="goHome()">
-          ← Back to Home
-        </button>
-
-        <div class="page-title-box">
-          <div class="page-big-icon">${data.icon}</div>
-          <p class="section-label">CHEMLAB LABORATORY</p>
-          <h2>${data.title}</h2>
-          <p>${data.subtitle}</p>
-        </div>
-
+        <button class="back-btn" onclick="goHome()">← Home</button>
+        <h2>${pages[page]}</h2>
         <div class="page-search">
-          <input
+          <input id="pageSearch"
             type="search"
-            id="pageSearch"
-            placeholder="${data.placeholder}"
-            autocomplete="off"
-          >
+            placeholder="Search ${pages[page]}..."
+            autocomplete="off">
         </div>
-
-        <div id="pageResults"></div>
-
       </div>
+      <div id="pageResults"></div>
     `;
 
-    const search = document.getElementById("pageSearch");
+    const search = $("pageSearch");
+    const results = $("pageResults");
 
-    search.addEventListener("input", event => {
-      renderResults(page, event.target.value);
-    });
+    function update() {
+      const query = normalize(search.value);
+      renderResults(page,query,results);
+    }
 
-    renderResults(page, "");
+    search.addEventListener("input",update);
+    update();
   }
 
-  // =========================================
-  // PAGE RESULTS
-  // =========================================
+  // ============================================
+  // PAGE ROUTER
+  // ============================================
 
-  function renderResults(page, query) {
-    const result = document.getElementById("pageResults");
-    if (!result) return;
-
-    switch (page) {
+  function renderResults(page,query,target) {
+    switch(page) {
       case "periodic":
-        renderPeriodic(query, result);
+        renderPeriodic(query,target);
         break;
-
       case "atom":
-        renderAtom(query, result);
+        renderAtom(query,target);
         break;
-
       case "electron":
-        renderElectron(query, result);
+        renderElectron(query,target);
         break;
-
       case "compounds":
-        renderCompounds(query, result);
+        renderCompounds(query,target);
         break;
-
       case "acids":
-        renderAcids(query, result);
+        renderAcids(query,target);
         break;
-
       case "reactions":
-        renderReactions(query, result);
+        renderReactions(query,target);
         break;
-
       case "information":
-        renderInformation(query, result);
+        renderInformation(query,target);
         break;
     }
   }
 
-  // =========================================
+  // ============================================
   // PERIODIC TABLE
-  // =========================================
+  // ============================================
 
-  function renderPeriodic(query, result) {
-    const q = normalize(query);
-
+  function renderPeriodic(query,target) {
     const filtered = elements.filter(e =>
-      normalize(e.name).includes(q) ||
-      normalize(e.symbol).includes(q) ||
-      normalize(e.bn).includes(q) ||
-      String(e.number).includes(q)
+      normalize(`${e.symbol} ${e.name} ${e.bn} ${e.number}`)
+      .includes(query)
     );
 
     if (!filtered.length) {
-      result.innerHTML = noResults(query);
+      target.innerHTML = noResults();
       return;
     }
 
-    result.innerHTML = `
-      <div class="result-count">
-        ${filtered.length} ELEMENTS FOUND
-      </div>
-
+    target.innerHTML = `
       <div class="element-grid">
         ${filtered.map(e => `
-          <div
-            class="element-card"
-            onclick="showElement(${e.number})"
-            style="--element-color:${getElementColor(e.number)}"
-          >
-            <span class="element-number">${e.number}</span>
-            <span class="element-symbol">${e.symbol}</span>
-            <span class="element-name">${e.name}</span>
-            <span class="element-mass">${e.mass}</span>
-          </div>
+          <button class="element-card"
+            onclick="showElement(${e.number})">
+            <small>${e.number}</small>
+            <strong>${e.symbol}</strong>
+            <span>${e.name}</span>
+            <small>${e.bn}</small>
+          </button>
         `).join("")}
       </div>
     `;
   }
 
-  function getElementColor(n) {
-    const category = getCategory(n);
-
-    const colors = {
-      "Nonmetal": "#22D3EE",
-      "Alkali Metal": "#F87171",
-      "Alkaline Earth": "#FBBF24",
-      "Transition Metal": "#A78BFA",
-      "Metalloid": "#34D399",
-      "Lanthanide": "#F472B6",
-      "Actinide": "#FB923C",
-      "Post-transition Metal": "#60A5FA"
-    };
-
-    return colors[category] || "#94A3B8";
-  }
-
-  // =========================================
+  // ============================================
   // ELEMENT DETAILS
-  // =========================================
+  // ============================================
 
   window.showElement = function(number) {
-    const e = elements[number - 1];
+    const e = elements.find(x => x.number === number);
     if (!e) return;
 
-    const electrons = getShells(number);
-    const category = getCategory(number);
-    const config = getElectronConfig(number);
+    const shells = getShells(e.number);
 
-    const details = document.getElementById("elementDetails");
-    const result = document.getElementById("pageResults");
+    content.innerHTML = `
+      <button class="back-btn" onclick="openPage('periodic')">
+        ← Back to Periodic Table
+      </button>
 
-    const box = `
-      <div class="element-details" style="--element-color:${getElementColor(number)}">
+      <div class="element-detail">
+        <div class="element-symbol">
+          <small>${e.number}</small>
+          <h1>${e.symbol}</h1>
+          <p>${e.name}</p>
+          <p>${e.bn}</p>
+        </div>
 
-        <button class="back-button" onclick="backToElements()">
-          ← All Elements
-        </button>
-
-        <div class="atom-visual-card">
-
-          <div class="atom-visual">
-            <div class="atom-nucleus">${e.symbol}</div>
-
-            ${electrons.map((count, index) => `
-              <div
-                class="atom-shell"
-                style="
-                  --shell-size:${90 + index * 48}px;
-                  --shell-speed:${5 + index * 2}s;
-                "
-              >
-                <span class="shell-electron"></span>
-              </div>
-            `).join("")}
+        <div class="atom-visual">
+          <div class="nucleus">
+            ${e.symbol}
           </div>
-
-          <p>INTERACTIVE ATOMIC MODEL</p>
-
-          <h2>${e.name}</h2>
-          <h3>${e.bn}</h3>
-          <div class="big-symbol">${e.symbol}</div>
-
+          ${shells.map((count,index) => `
+            <div class="orbit orbit-${index+1}">
+              <span>${count} e⁻</span>
+            </div>
+          `).join("")}
         </div>
 
         <div class="element-stats">
-
-          <div class="stat-card">
-            <span>ATOMIC NUMBER</span>
-            <strong>${e.number}</strong>
-          </div>
-
-          <div class="stat-card">
-            <span>ATOMIC MASS</span>
-            <strong>${e.mass}</strong>
-          </div>
-
-          <div class="stat-card">
-            <span>PROTONS</span>
-            <strong>${number}</strong>
-          </div>
-
-          <div class="stat-card">
-            <span>ELECTRONS</span>
-            <strong>${number}</strong>
-          </div>
-
-          <div class="stat-card">
-            <span>NEUTRONS*</span>
-            <strong>${Math.max(0,Math.round(Number(e.mass))-number)}</strong>
-          </div>
-
-          <div class="stat-card">
-            <span>CATEGORY</span>
-            <strong>${category}</strong>
-          </div>
-
+          <h3>Element Information</h3>
+          <p>Atomic Number: ${e.number}</p>
+          <p>Atomic Mass: ${e.mass}</p>
+          <p>Category: ${e.category}</p>
+          <p>Electron Shell: ${shells.join(" , ")}</p>
+          <p>Electron Configuration: ${getElectronConfig(e.number)}</p>
         </div>
-
-        <div class="science-info-card">
-          <h3>⚛ Electron Shell Distribution</h3>
-
-          <div class="shell-list">
-            ${electrons.map((count,index) => `
-              <div class="shell-row">
-                <span>${String.fromCharCode(75+index)} Shell</span>
-                <strong>${count} Electrons</strong>
-              </div>
-            `).join("")}
-          </div>
-        </div>
-
-        <div class="science-info-card">
-          <h3>⌘ Electron Configuration</h3>
-          <p class="config-text">${config}</p>
-        </div>
-
-        <div class="science-info-card">
-          <h3>◈ About This Element</h3>
-          <p>${uses[e.symbol] || `${e.name} একটি রাসায়নিক মৌল। এর বৈশিষ্ট্য, গঠন ও ব্যবহার সম্পর্কে রসায়নে অধ্যয়ন করা হয়।`}</p>
-        </div>
-
-        <p class="data-note">
-          *Neutron সংখ্যা আনুমানিক; এখানে পারমাণবিক ভরকে নিকটতম পূর্ণসংখ্যায় নেওয়া হয়েছে।
-          Electron configuration সাধারণ Madelung filling model অনুযায়ী দেখানো।
-          কিছু মৌলের প্রকৃত বিন্যাসে ব্যতিক্রম রয়েছে।
-        </p>
-
       </div>
     `;
 
-    if (result) {
-      result.innerHTML = box;
-    }
+    window.scrollTo({top:0,behavior:"smooth"});
   };
 
-  window.backToElements = function() {
-    renderPeriodic(
-      document.getElementById("pageSearch")?.value || "",
-      document.getElementById("pageResults")
-    );
-  };
-
-  // =========================================
+  // ============================================
   // ATOMIC STRUCTURE
-  // =========================================
+  // ============================================
 
-  function renderAtom(query, result) {
-    const q = normalize(query);
-
-    const filtered = elements.filter(e =>
-      normalize(e.name).includes(q) ||
-      normalize(e.bn).includes(q) ||
-      normalize(e.symbol).includes(q) ||
-      String(e.number).includes(q)
-    );
-
-    if (!filtered.length) {
-      result.innerHTML = noResults(query);
-      return;
-    }
-
-    result.innerHTML = `
-      <div class="result-count">ATOMIC STRUCTURE DATABASE</div>
-
-      <div class="science-list">
-        ${filtered.map(e => `
-          <div class="science-item" onclick="showElement(${e.number})">
-            <div class="science-item-icon">⚛</div>
-            <div>
-              <h3>${e.name} (${e.symbol})</h3>
-              <p>${e.bn} • Atomic Number ${e.number}</p>
-            </div>
-            <span>↗</span>
-          </div>
-        `).join("")}
+  function renderAtom(query,target) {
+    target.innerHTML = `
+      <div class="science-info">
+        <h3>Atomic Structure</h3>
+        <p>পরমাণু হলো মৌলের ক্ষুদ্রতম কণা যা মৌলের রাসায়নিক ধর্ম বজায় রাখে।</p>
+        <div class="atom-visual">
+          <div class="nucleus">+</div>
+          <div class="orbit orbit-1"></div>
+          <div class="orbit orbit-2"></div>
+          <div class="orbit orbit-3"></div>
+        </div>
+        <h3>পরমাণুর প্রধান কণা</h3>
+        <p>Proton: ধনাত্মক চার্জযুক্ত কণা।</p>
+        <p>Neutron: চার্জ নিরপেক্ষ কণা।</p>
+        <p>Electron: ঋণাত্মক চার্জযুক্ত কণা।</p>
       </div>
     `;
   }
 
-  // =========================================
+  // ============================================
   // ELECTRON CONFIGURATION
-  // =========================================
+  // ============================================
 
-  function renderElectron(query, result) {
-    const q = normalize(query);
-
+  function renderElectron(query,target) {
     const filtered = elements.filter(e =>
-      normalize(e.name).includes(q) ||
-      normalize(e.symbol).includes(q) ||
-      normalize(e.bn).includes(q) ||
-      String(e.number).includes(q)
+      normalize(`${e.symbol} ${e.name} ${e.bn} ${e.number}`)
+      .includes(query)
     );
 
     if (!filtered.length) {
-      result.innerHTML = noResults(query);
+      target.innerHTML = noResults();
       return;
     }
 
-    result.innerHTML = `
-      <div class="result-count">ELECTRON CONFIGURATION DATABASE</div>
-
+    target.innerHTML = `
       <div class="science-list">
         ${filtered.map(e => `
-          <div class="config-card" onclick="showElement(${e.number})">
-            <div class="config-head">
-              <strong>${e.symbol}</strong>
-              <div>
-                <h3>${e.name}</h3>
-                <p>Atomic Number: ${e.number}</p>
-              </div>
-            </div>
-
-            <div class="config-value">
-              ${getElectronConfig(e.number)}
-            </div>
-
-            <p>Shells: ${getShells(e.number).join(" • ")}</p>
-            <span class="config-link">View Full Details ↗</span>
+          <div class="config-card">
+            <h3>${e.symbol} - ${e.name}</h3>
+            <p>Atomic Number: ${e.number}</p>
+            <p>Shell Distribution: ${getShells(e.number).join(" , ")}</p>
+            <p>Electron Configuration:</p>
+            <strong>${getElectronConfig(e.number)}</strong>
           </div>
         `).join("")}
       </div>
     `;
   }
 
-  // =========================================
-  // CHEMICAL COMPOUNDS
-  // =========================================
+  // ============================================
+  // MOLECULE VISUALS
+  // ============================================
 
-  function renderCompounds(query, result) {
-    const q = normalize(query);
+  function getMoleculeVisual(formula) {
+    const models = {
+      H2O: `
+        <svg viewBox="0 0 220 150">
+          <line x1="110" y1="75" x2="65" y2="110" stroke="#9ca3af" stroke-width="9"/>
+          <line x1="110" y1="75" x2="155" y2="110" stroke="#9ca3af" stroke-width="9"/>
+          <circle cx="110" cy="65" r="30" fill="#ef4444"/>
+          <circle cx="60" cy="115" r="21" fill="#e5e7eb"/>
+          <circle cx="160" cy="115" r="21" fill="#e5e7eb"/>
+          <text x="110" y="72" text-anchor="middle" fill="white">O</text>
+          <text x="60" y="121" text-anchor="middle" fill="#111">H</text>
+          <text x="160" y="121" text-anchor="middle" fill="#111">H</text>
+        </svg>`,
+      CO2: `
+        <svg viewBox="0 0 220 150">
+          <line x1="60" y1="75" x2="160" y2="75" stroke="#9ca3af" stroke-width="8"/>
+          <circle cx="45" cy="75" r="25" fill="#ef4444"/>
+          <circle cx="110" cy="75" r="27" fill="#333"/>
+          <circle cx="175" cy="75" r="25" fill="#ef4444"/>
+          <text x="45" y="81" text-anchor="middle" fill="white">O</text>
+          <text x="110" y="81" text-anchor="middle" fill="white">C</text>
+          <text x="175" y="81" text-anchor="middle" fill="white">O</text>
+        </svg>`,
+      NH3: `
+        <svg viewBox="0 0 220 150">
+          <line x1="110" y1="70" x2="65" y2="120" stroke="#9ca3af" stroke-width="8"/>
+          <line x1="110" y1="70" x2="155" y2="120" stroke="#9ca3af" stroke-width="8"/>
+          <line x1="110" y1="70" x2="110" y2="20" stroke="#9ca3af" stroke-width="8"/>
+          <circle cx="110" cy="75" r="27" fill="#2563eb"/>
+          <circle cx="65" cy="120" r="19" fill="#e5e7eb"/>
+          <circle cx="155" cy="120" r="19" fill="#e5e7eb"/>
+          <circle cx="110" cy="20" r="19" fill="#e5e7eb"/>
+          <text x="110" y="81" text-anchor="middle" fill="white">N</text>
+          <text x="65" y="126" text-anchor="middle" fill="#111">H</text>
+          <text x="155" y="126" text-anchor="middle" fill="#111">H</text>
+          <text x="110" y="26" text-anchor="middle" fill="#111">H</text>
+        </svg>`,
+      CH4: `
+        <svg viewBox="0 0 220 150">
+          <line x1="110" y1="75" x2="110" y2="20" stroke="#9ca3af" stroke-width="8"/>
+          <line x1="110" y1="75" x2="55" y2="75" stroke="#9ca3af" stroke-width="8"/>
+          <line x1="110" y1="75" x2="165" y2="75" stroke="#9ca3af" stroke-width="8"/>
+          <line x1="110" y1="75" x2="110" y2="130" stroke="#9ca3af" stroke-width="8"/>
+          <circle cx="110" cy="75" r="27" fill="#333"/>
+          <circle cx="110" cy="17" r="18" fill="#eee"/>
+          <circle cx="52" cy="75" r="18" fill="#eee"/>
+          <circle cx="168" cy="75" r="18" fill="#eee"/>
+          <circle cx="110" cy="133" r="18" fill="#eee"/>
+          <text x="110" y="81" text-anchor="middle" fill="white">C</text>
+        </svg>`
+    };
 
+    return models[formula] || `
+      <div class="molecule-placeholder">
+        <div class="molecule-orb">${escapeHTML(formula)}</div>
+      </div>
+    `;
+  }
+
+  // ============================================
+  // COMPOUNDS
+  // ============================================
+
+  function renderCompounds(query,target) {
     const filtered = compounds.filter(c =>
-      c.some(v => normalize(v).includes(q))
+      normalize(`${c.formula} ${c.name} ${c.bn}`).includes(query)
     );
 
     if (!filtered.length) {
-      result.innerHTML = noResults(query);
+      target.innerHTML = noResults();
       return;
     }
 
-    result.innerHTML = `
-      <div class="result-count">${filtered.length} COMPOUNDS FOUND</div>
-
-      <div class="science-list">
+    target.innerHTML = `
+      <div class="molecule-grid">
         ${filtered.map(c => `
-          <div class="compound-card">
-            <div class="compound-formula">${c[0]}</div>
-
-            <div class="compound-info">
-              <h3>${c[1]}</h3>
-              <p>${c[2]}</p>
-              <p>Molar Mass: ${c[3]} g/mol</p>
-              <p>${c[4]}</p>
+          <div class="molecule-card">
+            <div class="molecule-visual">
+              ${getMoleculeVisual(c.formula)}
             </div>
+            <h3>${c.name}</h3>
+            <p>${c.bn}</p>
+            <strong class="molecule-formula">${c.formula}</strong>
+            <p>Molar Mass: ${c.mass} g/mol</p>
           </div>
         `).join("")}
       </div>
     `;
   }
 
-  // =========================================
-  // ACIDS & BASES
-  // =========================================
+  // ============================================
+  // ACIDS
+  // ============================================
 
-  function renderAcids(query, result) {
-    const q = normalize(query);
-
-    const filtered = acids.filter(c =>
-      c.some(v => normalize(v).includes(q))
+  function renderAcids(query,target) {
+    const filtered = acids.filter(a =>
+      normalize(`${a.formula} ${a.name} ${a.bn}`).includes(query)
     );
 
     if (!filtered.length) {
-      result.innerHTML = noResults(query);
+      target.innerHTML = noResults();
       return;
     }
 
-    result.innerHTML = `
-      <div class="result-count">${filtered.length} ACIDS & BASES FOUND</div>
-
+    target.innerHTML = `
       <div class="science-list">
-        ${filtered.map(c => `
+        ${filtered.map(a => `
           <div class="acid-card">
-            <div class="acid-formula">${c[0]}</div>
-
-            <div>
-              <h3>${c[1]}</h3>
-              <p>${c[2]}</p>
-              <span class="acid-strength">${c[3]}</span>
-            </div>
+            <h3>${a.name}</h3>
+            <p>${a.bn}</p>
+            <strong>${a.formula}</strong>
           </div>
         `).join("")}
-      </div>
-
-      <div class="science-info-card">
-        <h3>pH Scale Information</h3>
-        <p>pH 7-এর নিচে সাধারণত অম্লীয়, pH 7 নিরপেক্ষ এবং pH 7-এর ওপরে ক্ষারীয় দ্রবণ নির্দেশ করে (সাধারণ জলীয় অবস্থায়)।</p>
       </div>
     `;
   }
 
-  // =========================================
-  // CHEMICAL REACTIONS
-  // =========================================
+  // ============================================
+  // REACTIONS
+  // ============================================
 
-  function renderReactions(query, result) {
-    const q = normalize(query);
-
+  function renderReactions(query,target) {
     const filtered = reactions.filter(r =>
-      r.some(v => normalize(v).includes(q))
+      normalize(r.join(" ")).includes(query)
     );
 
     if (!filtered.length) {
-      result.innerHTML = noResults(query);
+      target.innerHTML = noResults();
       return;
     }
 
-    result.innerHTML = `
-      <div class="result-count">${filtered.length} REACTION TYPES</div>
-
+    target.innerHTML = `
       <div class="science-list">
         ${filtered.map(r => `
           <div class="reaction-card">
-            <h3>${r[1]}</h3>
-            <p>${r[0]}</p>
-            <div class="reaction-equation">${r[2]}</div>
-            <p>${r[3]}</p>
+            <h3>${r[0]}</h3>
+            <div class="reaction-equation">${r[1]}</div>
+            <p>${r[2]}</p>
           </div>
         `).join("")}
       </div>
     `;
   }
 
-  // =========================================
-  // INFORMATION CENTER
-  // =========================================
+  // ============================================
+  // INFORMATION
+  // ============================================
 
-  const information = [
-    ["About ChemLab","ChemLab একটি ইন্টারঅ্যাকটিভ বিজ্ঞান ও রসায়ন শিক্ষার প্ল্যাটফর্ম।"],
-    ["Periodic Table","Periodic Table-এ বর্তমানে স্বীকৃত ১১৮টি রাসায়নিক মৌল রয়েছে।"],
-    ["Atomic Number","কোনো মৌলের নিউক্লিয়াসে প্রোটনের সংখ্যাকে পারমাণবিক সংখ্যা বলে।"],
-    ["Atomic Mass","কোনো মৌলের পরমাণুর ভরের পরিমাপকে পারমাণবিক ভর বলা হয়।"],
-    ["Electron","ইলেকট্রন হলো ঋণাত্মক আধানযুক্ত উপপারমাণবিক কণা।"],
-    ["Proton","প্রোটন হলো ধনাত্মক আধানযুক্ত উপপারমাণবিক কণা।"],
-    ["Neutron","নিউট্রন হলো আধানহীন উপপারমাণবিক কণা।"],
-    ["Molecule","দুই বা ততোধিক পরমাণু রাসায়নিক বন্ধনে যুক্ত হলে অণু তৈরি হয়।"],
-    ["Chemical Bond","পরমাণু বা আয়নকে একত্রে ধরে রাখে রাসায়নিক বন্ধন।"],
-    ["Chemical Reaction","যে প্রক্রিয়ায় এক বা একাধিক পদার্থ পরিবর্তিত হয়ে নতুন পদার্থ তৈরি করে।"]
-  ];
+  function renderInformation(query,target) {
+    const info = [
+      ["ChemLab","A futuristic chemistry learning platform."],
+      ["Periodic Table","Explore all 118 known chemical elements."],
+      ["Atomic Structure","Learn about protons, neutrons and electrons."],
+      ["Electron Configuration","Explore the arrangement of electrons."],
+      ["Chemical Compounds","Learn common chemical formulas and compounds."],
+      ["Acids & Bases","Learn about common acids and bases."],
+      ["Chemical Reactions","Understand different types of chemical reactions."]
+    ];
 
-  function renderInformation(query, result) {
-    const q = normalize(query);
-
-    const filtered = information.filter(item =>
-      item.some(v => normalize(v).includes(q))
+    const filtered = info.filter(x =>
+      normalize(x.join(" ")).includes(query)
     );
 
     if (!filtered.length) {
-      result.innerHTML = noResults(query);
+      target.innerHTML = noResults();
       return;
     }
 
-    result.innerHTML = `
-      <div class="result-count">SCIENCE KNOWLEDGE CENTER</div>
-
+    target.innerHTML = `
       <div class="science-list">
-        ${filtered.map(item => `
+        ${filtered.map(x => `
           <div class="info-card">
-            <div class="info-icon">◈</div>
-            <div>
-              <h3>${item[0]}</h3>
-              <p>${item[1]}</p>
-            </div>
+            <h3>${x[0]}</h3>
+            <p>${x[1]}</p>
           </div>
         `).join("")}
       </div>
     `;
   }
 
-  // =========================================
+  // ============================================
   // HOME SEARCH
-  // =========================================
+  // ============================================
 
-  if (globalSearch) {
-    globalSearch.addEventListener("input", () => {
-      const query = normalize(globalSearch.value);
+  if (elementSearch) {
+    elementSearch.addEventListener("input", () => {
+      const query = normalize(elementSearch.value);
+      const cards = document.querySelectorAll(".lab-card");
+      let visible = 0;
 
-      document.querySelectorAll(".lab-card").forEach(card => {
+      cards.forEach(card => {
         const match = normalize(card.textContent).includes(query);
-
         card.style.display = match ? "" : "none";
+        if (match) visible++;
       });
 
       const heading = document.querySelector(".section-heading");
-
       if (heading) {
-        heading.style.display = query ? "none" : "";
+        heading.style.display = visible ? "" : "none";
       }
     });
   }
 
-  // =========================================
+  // ============================================
   // SERVICE WORKER
-  // =========================================
+  // ============================================
 
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./service-worker.js")
-        .then(() => console.log("ChemLab Offline System Ready"))
-        .catch(error => console.log("Service Worker:", error));
+        .then(() => console.log("ChemLab Service Worker Ready"))
+        .catch(error => console.log("Service Worker Error:",error));
     });
   }
 
+  console.log("ChemLab Complete App Started");
 });
