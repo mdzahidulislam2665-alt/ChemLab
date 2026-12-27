@@ -649,3 +649,418 @@ footer p {
     grid-template-columns: 1fr;
   }
 }
+
+/* =====================================
+   CHEMLAB DYNAMIC SCIENCE COMPONENTS
+===================================== */
+
+.page-top {
+  padding-top: 12px;
+}
+
+.back-button {
+  padding: 10px 15px;
+  color: #22D3EE;
+  background: #101A2E;
+  border: 1px solid rgba(34,211,238,.3);
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.page-title-box {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+.page-big-icon {
+  font-size: 52px;
+  color: #22D3EE;
+  text-shadow: 0 0 25px #22D3EE;
+  margin-bottom: 12px;
+}
+
+.page-title-box h2 {
+  font-size: 27px;
+  margin: 12px 0;
+}
+
+.page-title-box p:last-child {
+  color: #94A3B8;
+  font-size: 12px;
+}
+
+.result-count {
+  font-size: 10px;
+  color: #22D3EE;
+  letter-spacing: 2px;
+  margin: 22px 0 15px;
+}
+
+.element-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 9px;
+}
+
+.element-card {
+  --element-color: #22D3EE;
+  min-width: 0;
+  min-height: 112px;
+  padding: 9px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 13px;
+  border: 1px solid color-mix(in srgb,var(--element-color) 40%,transparent);
+  background: linear-gradient(145deg,#17243B,#0C1427);
+  cursor: pointer;
+  transition: .25s;
+}
+
+.element-card:active {
+  transform: scale(.94);
+}
+
+.element-card:hover {
+  box-shadow: 0 0 17px color-mix(in srgb,var(--element-color) 25%,transparent);
+}
+
+.element-number {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  color: #94A3B8;
+  font-size: 9px;
+}
+
+.element-symbol {
+  font-size: 29px;
+  font-weight: 900;
+  color: var(--element-color);
+  text-shadow: 0 0 15px var(--element-color);
+}
+
+.element-name {
+  font-size: 9px;
+  margin-top: 5px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.element-mass {
+  font-size: 8px;
+  color: #94A3B8;
+  margin-top: 4px;
+}
+
+/* ELEMENT DETAIL */
+
+.element-visual-card,
+.atom-visual-card {
+  text-align: center;
+  padding: 22px 10px;
+  border-radius: 22px;
+  background: linear-gradient(145deg,#142442,#101326);
+  border: 1px solid rgba(34,211,238,.2);
+}
+
+.atom-visual {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+}
+
+.atom-nucleus {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--element-color);
+  color: #07111F;
+  font-size: 18px;
+  font-weight: 900;
+  z-index: 3;
+  box-shadow: 0 0 25px var(--element-color);
+}
+
+.atom-shell {
+  position: absolute;
+  width: var(--shell-size);
+  height: var(--shell-size);
+  border: 1px solid color-mix(in srgb,var(--element-color) 55%,transparent);
+  border-radius: 50%;
+  animation: shellSpin var(--shell-speed) linear infinite;
+}
+
+.shell-electron {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--element-color);
+  top: -5px;
+  left: calc(50% - 4px);
+  box-shadow: 0 0 12px var(--element-color);
+}
+
+@keyframes shellSpin {
+  to { transform: rotate(360deg); }
+}
+
+.atom-visual-card > p {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #22D3EE;
+  margin: 12px 0;
+}
+
+.atom-visual-card h2 {
+  font-size: 23px;
+}
+
+.atom-visual-card h3 {
+  color: #94A3B8;
+  font-size: 13px;
+  margin: 7px;
+}
+
+.big-symbol {
+  font-size: 45px;
+  font-weight: 900;
+  color: var(--element-color);
+  margin-top: 10px;
+}
+
+.element-stats {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.stat-card {
+  padding: 15px 10px;
+  border: 1px solid rgba(148,163,184,.16);
+  border-radius: 15px;
+  background: #111D32;
+  min-width: 0;
+}
+
+.stat-card span {
+  display: block;
+  color: #94A3B8;
+  font-size: 9px;
+  margin-bottom: 9px;
+}
+
+.stat-card strong {
+  color: var(--element-color);
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.science-info-card,
+.config-card,
+.reaction-card {
+  padding: 18px;
+  margin: 13px 0;
+  border-radius: 17px;
+  background: #111D32;
+  border: 1px solid rgba(148,163,184,.15);
+}
+
+.science-info-card h3 {
+  font-size: 14px;
+  margin-bottom: 13px;
+  color: #22D3EE;
+}
+
+.science-info-card p,
+.reaction-card p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #B6C3D9;
+}
+
+.shell-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(148,163,184,.1);
+  font-size: 12px;
+}
+
+.shell-row:last-child {
+  border-bottom: none;
+}
+
+.config-text,
+.config-value {
+  color: #A78BFA !important;
+  overflow-wrap: anywhere;
+  line-height: 2;
+}
+
+.data-note {
+  font-size: 10px;
+  line-height: 1.7;
+  color: #94A3B8;
+  padding: 10px;
+}
+
+/* SCIENCE LIST */
+
+.science-list {
+  display: grid;
+  gap: 11px;
+}
+
+.science-item,
+.compound-card,
+.acid-card,
+.info-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px;
+  border-radius: 16px;
+  background: linear-gradient(145deg,#14213A,#0D172A);
+  border: 1px solid rgba(148,163,184,.15);
+  cursor: pointer;
+}
+
+.science-item-icon,
+.info-icon {
+  min-width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: rgba(34,211,238,.12);
+  color: #22D3EE;
+  font-size: 23px;
+}
+
+.science-item h3,
+.compound-info h3,
+.acid-card h3,
+.info-card h3 {
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.science-item p,
+.compound-info p,
+.acid-card p,
+.info-card p {
+  color: #94A3B8;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.science-item > span {
+  margin-left: auto;
+  color: #22D3EE;
+}
+
+.config-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.config-head > strong {
+  font-size: 25px;
+  color: #A78BFA;
+}
+
+.config-head h3 {
+  font-size: 13px;
+}
+
+.config-head p,
+.config-card > p {
+  font-size: 10px;
+  color: #94A3B8;
+  margin-top: 5px;
+}
+
+.config-value {
+  padding: 13px 0;
+  font-size: 12px;
+}
+
+.config-link {
+  color: #22D3EE;
+  font-size: 10px;
+}
+
+.compound-formula,
+.acid-formula {
+  min-width: 75px;
+  min-height: 65px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: rgba(52,211,153,.1);
+  color: #34D399;
+  font-size: 17px;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.acid-formula {
+  color: #F472B6;
+  background: rgba(244,114,182,.1);
+}
+
+.acid-strength {
+  display: inline-block;
+  color: #F472B6;
+  font-size: 9px;
+  margin-top: 7px;
+  padding: 5px 9px;
+  background: rgba(244,114,182,.1);
+  border-radius: 20px;
+}
+
+.reaction-card h3 {
+  font-size: 15px;
+  color: #22D3EE;
+  margin-bottom: 6px;
+}
+
+.reaction-equation {
+  padding: 13px;
+  margin: 12px 0;
+  border-radius: 10px;
+  text-align: center;
+  color: #A78BFA;
+  background: rgba(167,139,250,.09);
+  font-size: 15px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+@media(max-width:380px) {
+  .element-grid {
+    grid-template-columns: repeat(3,1fr);
+  }
+
+  .element-card {
+    min-height: 105px;
+  }
+
+  .atom-visual {
+    transform: scale(.85);
+    margin-top: -12px;
+    margin-bottom: 0;
+  }
+}
