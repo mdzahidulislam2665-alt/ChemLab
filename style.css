@@ -15,7 +15,140 @@ body {
 }
 
 /* SPLASH SCREEN */
+/* CHEMLAB SPLASH SCREEN */
 
+#splashScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: radial-gradient(circle at center, #142c4b, #070d19 75%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity .8s ease, visibility .8s ease;
+}
+
+#splashScreen.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-content {
+  text-align: center;
+  color: white;
+  width: 90%;
+}
+
+.atom-animation {
+  width: 150px;
+  height: 150px;
+  position: relative;
+  margin: 0 auto 30px;
+  animation: atomFloat 3s ease-in-out infinite;
+}
+
+.nucleus {
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  background: #00e5ff;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 15px #00e5ff, 0 0 35px #00e5ff;
+}
+
+.orbit {
+  position: absolute;
+  width: 130px;
+  height: 50px;
+  border: 1.5px solid #00d9ff;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px #00d9ff55;
+}
+
+.orbit-one {
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.orbit-two {
+  transform: translate(-50%, -50%) rotate(60deg);
+}
+
+.orbit-three {
+  transform: translate(-50%, -50%) rotate(-60deg);
+}
+
+.electron {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #ffffff;
+  border-radius: 50%;
+  top: 50%;
+  right: -4px;
+  transform: translateY(-50%);
+  box-shadow: 0 0 12px #00eaff;
+}
+
+.splash-title {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #fff;
+  text-shadow: 0 0 15px #00cfff;
+  animation: titleGlow 2s infinite alternate;
+}
+
+.splash-content p {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #91dfff;
+  margin-top: 10px;
+}
+
+.loading-track {
+  width: 190px;
+  height: 4px;
+  background: #263b53;
+  border-radius: 20px;
+  margin: 35px auto 15px;
+  overflow: hidden;
+}
+
+.loading-progress {
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, #00c6ff, #ffffff);
+  border-radius: 20px;
+  animation: loadingMove 2.2s ease-in-out forwards;
+}
+
+.loading-text {
+  color: #8caac5;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+@keyframes atomFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes titleGlow {
+  from { text-shadow: 0 0 8px #00cfff; }
+  to { text-shadow: 0 0 25px #00cfff; }
+}
+
+@keyframes loadingMove {
+  from { width: 0%; }
+  to { width: 100%; }
+}
 #splashScreen {
   position: fixed;
   inset: 0;
