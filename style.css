@@ -1,606 +1,93 @@
 
-/* =====================================
-   CHEMLAB - STYLE.CSS
-   Futuristic 3D Science Lab Theme
-===================================== */
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-:root {
-  --bg: #101827;
-  --panel: #172438;
-  --text: #f4f7ff;
-  --muted: #aab8cc;
-  --accent: #70e1f5;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  min-height: 100vh;
-  background:
-    radial-gradient(circle at top, #1c3150 0%, #101827 55%);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-  overflow-x: hidden;
-}
-
-/* =====================================
-   SPLASH SCREEN
-===================================== */
-
-#splashScreen {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(circle, #203b5b, #08111f 75%);
-  transition: opacity 0.7s ease, visibility 0.7s ease;
-}
-
-#splashScreen.hide {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.atom-animation {
-  position: relative;
-  width: 150px;
-  height: 150px;
-  margin-bottom: 25px;
-  animation: atomFloat 3s ease-in-out infinite;
-}
-
-.nucleus {
-  position: absolute;
-  width: 24px;
-  height: 24px;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: #ffb347;
-  box-shadow: 0 0 20px #ffb347, 0 0 45px #ff7b54;
-}
-
-.orbit {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 125px;
-  height: 48px;
-  border: 2px solid rgba(112, 225, 245, 0.8);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.orbit-one {
-  animation: orbitOne 3s linear infinite;
-}
-
-.orbit-two {
-  animation: orbitTwo 3s linear infinite;
-}
-
-.orbit-three {
-  animation: orbitThree 3s linear infinite;
-}
-
-.electron {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  top: 0;
-  left: 50%;
-  border-radius: 50%;
-  background: #70e1f5;
-  box-shadow: 0 0 12px #70e1f5;
-}
-
-.splash-title {
-  font-size: 32px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  color: #fff;
-  text-shadow: 0 0 18px #70e1f5;
-  animation: titleGlow 2s infinite alternate;
-}
-
-.splash-subtitle {
-  margin-top: 10px;
-  color: #a9ddeb;
-  font-size: 13px;
-  letter-spacing: 2px;
-}
-
-.loading-bar {
-  width: 180px;
-  height: 5px;
-  margin-top: 28px;
-  overflow: hidden;
-  border-radius: 20px;
-  background: #263d58;
-}
-
-.loading-progress {
-  width: 40%;
-  height: 100%;
-  border-radius: 20px;
-  background: linear-gradient(90deg, #70e1f5, #a78bfa);
-  animation: loadingMove 1.5s ease-in-out infinite;
-}
-
-@keyframes atomFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-
-@keyframes orbitOne {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
-}
-
-@keyframes orbitTwo {
-  from { transform: translate(-50%, -50%) rotate(60deg) scaleY(0.8); }
-  to { transform: translate(-50%, -50%) rotate(420deg) scaleY(0.8); }
-}
-
-@keyframes orbitThree {
-  from { transform: translate(-50%, -50%) rotate(-60deg) scaleY(0.8); }
-  to { transform: translate(-50%, -50%) rotate(300deg) scaleY(0.8); }
-}
-
-@keyframes titleGlow {
-  from { text-shadow: 0 0 8px #70e1f5; }
-  to { text-shadow: 0 0 25px #70e1f5, 0 0 40px #a78bfa; }
-}
-
-@keyframes loadingMove {
-  from { transform: translateX(-110%); }
-  to { transform: translateX(260%); }
-}
-
-/* =====================================
-   HEADER
-===================================== */
-
-.header {
-  width: 100%;
-  min-height: 65px;
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  background: rgba(23, 36, 56, 0.95);
-  border-bottom: 1px solid rgba(112, 225, 245, 0.18);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  backdrop-filter: blur(12px);
-}
-
-.logo {
-  color: #70e1f5;
-  font-size: 21px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-#installBtn {
-  display: none;
-  padding: 9px 14px;
-  border: none;
-  border-radius: 20px;
-  color: #102033;
-  background: linear-gradient(135deg, #70e1f5, #a5f3fc);
-  font-weight: bold;
-  cursor: pointer;
-}
-
-#installBtn.visible {
-  display: block;
-}
-
-/* =====================================
-   MAIN LAYOUT
-===================================== */
-
-main {
-  width: 100%;
-  max-width: 1100px;
-  margin: auto;
-  padding: 18px 14px 30px;
-}
-
-.hero {
-  padding: 28px 18px;
-  margin-bottom: 22px;
-  text-align: center;
-  border-radius: 20px;
-  background: linear-gradient(135deg, #203d5b, #18283f);
-  border: 1px solid rgba(112, 225, 245, 0.2);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
-}
-
-.hero h1 {
-  color: #8be9f7;
-  font-size: 27px;
-  margin-bottom: 10px;
-}
-
-.hero p {
-  color: #c2d2e7;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-/* =====================================
-   SEARCH
-===================================== */
-
-.search-box {
-  margin: 18px 0 24px;
-}
-
-.search-box input,
-#elementSearch,
-input[type="search"] {
-  width: 100%;
-  padding: 14px 16px;
-  border: 1px solid #3a5674;
-  border-radius: 13px;
-  outline: none;
-  background: #172438;
-  color: #fff;
-  font-size: 15px;
-}
-
-.search-box input:focus,
-#elementSearch:focus,
-input[type="search"]:focus {
-  border-color: #70e1f5;
-  box-shadow: 0 0 12px rgba(112, 225, 245, 0.2);
-}
-
-input::placeholder {
-  color: #8ea1b9;
-}
-
-/* =====================================
-   DASHBOARD CARDS
-===================================== */
-
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 13px;
-  margin: 18px 0 25px;
-}
-
-.lab-card {
-  min-height: 125px;
-  padding: 17px 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  border-radius: 17px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  color: #172438;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
-}
-
-.lab-card:active {
-  transform: scale(0.96);
-}
-
-.lab-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
-}
-
-.lab-card h3 {
-  font-size: 16px;
-  margin-bottom: 7px;
-}
-
-.lab-card p {
-  font-size: 12px;
-  line-height: 1.5;
-  color: #34445a;
-}
-
-.card-icon {
-  font-size: 30px;
-  margin-bottom: 10px;
-}
-
-.card-1 {
-  background: linear-gradient(135deg, #c4f1f9, #a7e4f2);
-}
-
-.card-2 {
-  background: linear-gradient(135deg, #e4d4ff, #cbb5fa);
-}
-
-.card-3 {
-  background: linear-gradient(135deg, #d2f8df, #a9eec2);
-}
-
-.card-4 {
-  background: linear-gradient(135deg, #ffe5b8, #ffd18a);
-}
-
-.card-5 {
-  background: linear-gradient(135deg, #ffd8e8, #f8b9d3);
-}
-
-.card-6 {
-  background: linear-gradient(135deg, #d6e3ff, #b9ccff);
-}
-
-.card-7 {
-  background: linear-gradient(135deg, #fff0b8, #f9db83);
-}
-
-/* =====================================
-   PAGE CONTENT
-===================================== */
-
-#pageContent {
-  margin-top: 20px;
-}
-
-.page-content {
-  padding: 20px 16px;
-  border-radius: 18px;
-  background: #172438;
-  border: 1px solid rgba(112, 225, 245, 0.2);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
-}
-
-.page-content h2 {
-  margin-bottom: 16px;
-  color: #83e7f5;
-  font-size: 22px;
-}
-
-.page-content h3 {
-  margin: 16px 0 10px;
-  color: #a5e9f5;
-}
-
-.page-content p {
-  color: #d1dced;
-  font-size: 14px;
-  line-height: 1.8;
-  margin-bottom: 10px;
-}
-
-.page-content ul {
-  padding-left: 22px;
-  color: #d1dced;
-  line-height: 1.9;
-}
-
-.page-content li {
-  margin-bottom: 5px;
-}
-
-/* =====================================
-   INNER CARDS / DETAILS
-===================================== */
-
-.info-card,
-.element-card,
-.compound-card,
-.reaction-card,
-.detail-card {
-  padding: 15px;
-  margin: 12px 0;
-  border-radius: 13px;
-  background: #20344e;
-  border: 1px solid rgba(112, 225, 245, 0.15);
-}
-
-.info-card h3,
-.element-card h3,
-.compound-card h3,
-.reaction-card h3,
-.detail-card h3 {
-  color: #8be9f7;
-  margin-bottom: 8px;
-}
-
-.info-card p,
-.element-card p,
-.compound-card p,
-.reaction-card p,
-.detail-card p {
-  color: #d3dfef;
-}
-
-/* =====================================
-   BUTTONS
-===================================== */
-
-button {
-  font-family: inherit;
-}
-
-.back-btn,
-.action-btn,
-.page-content button {
-  padding: 10px 16px;
-  margin: 6px 5px 8px 0;
-  border: none;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #70e1f5, #9be7ee);
-  color: #102033;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.back-btn:active,
-.action-btn:active,
-.page-content button:active {
-  transform: scale(0.96);
-}
-
-/* =====================================
-   TABLES
-===================================== */
-
-table {
-  width: 100%;
-  margin: 12px 0;
-  border-collapse: collapse;
-  font-size: 13px;
-  overflow: hidden;
-  border-radius: 10px;
-}
-
-th,
-td {
-  padding: 10px 8px;
-  text-align: left;
-  border: 1px solid #344b68;
-  color: #e6efff;
-}
-
-th {
-  background: #294563;
-  color: #8be9f7;
-}
-
-tr:nth-child(even) {
-  background: #1c3049;
-}
-
-/* =====================================
-   ATOM / ELECTRON DISPLAY
-===================================== */
-
-.atom-model,
-.atom-container {
-  min-height: 220px;
-  margin: 18px 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  border-radius: 15px;
-  background: radial-gradient(circle, #243f60, #142239);
-  overflow: hidden;
-}
-
-.atom-nucleus {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: #ffb347;
-  box-shadow: 0 0 25px #ffb347;
-}
-
-.electron-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #70e1f5;
-  box-shadow: 0 0 12px #70e1f5;
-}
-
-/* =====================================
-   EMPTY / SEARCH MESSAGE
-===================================== */
-
-.empty-message,
-.no-result {
-  padding: 18px;
-  text-align: center;
-  color: #aabbd0;
-  border-radius: 12px;
-  background: #1d3048;
-  margin: 12px 0;
-}
-
-/* =====================================
-   FOOTER
-===================================== */
-
-footer {
-  padding: 22px 12px;
-  margin-top: 30px;
-  text-align: center;
-  color: #8fa5bd;
-  font-size: 12px;
-  border-top: 1px solid rgba(112, 225, 245, 0.15);
-}
-
-#installMessage {
-  text-align: center;
-  color: #8be9f7;
-  font-size: 12px;
-  margin-top: 8px;
-}
-
-/* =====================================
-   RESPONSIVE
-===================================== */
-
-@media (min-width: 650px) {
-  .card-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-  }
-
-  main {
-    padding: 25px 22px 40px;
-  }
-
-  .hero h1 {
-    font-size: 34px;
-  }
-
-  .lab-card {
-    min-height: 150px;
-  }
-}
-
-@media (max-width: 360px) {
-  .logo {
-    font-size: 18px;
-  }
-
-  .header {
-    padding: 10px;
-  }
-
-  .lab-card {
-    min-height: 112px;
-    padding: 12px 8px;
-  }
-
-  .lab-card h3 {
-    font-size: 14px;
-  }
-
-  .hero h1 {
-    font-size: 23px;
-  }
-}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#101827;--panel:#172438;--text:#f4f7ff;--muted:#aab8cc;--accent:#70e1f5}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:radial-gradient(circle at top,#1c3150,#101827 55%);color:var(--text);font-family:Arial,sans-serif;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer}
+#splashScreen{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#203b5b,#08111f 75%);transition:.7s}
+#splashScreen.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-content{text-align:center}
+.atom-animation{position:relative;width:150px;height:150px;margin:0 auto 25px;animation:float 3s infinite}
+.nucleus{position:absolute;width:24px;height:24px;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:#ffb347;box-shadow:0 0 25px #ffb347}
+.orbit{position:absolute;top:50%;left:50%;width:125px;height:48px;border:2px solid #70e1f5;border-radius:50%;transform:translate(-50%,-50%)}
+.orbit-one{animation:o1 3s linear infinite}
+.orbit-two{animation:o2 3s linear infinite}
+.orbit-three{animation:o3 3s linear infinite}
+.electron{position:absolute;width:10px;height:10px;top:0;left:50%;border-radius:50%;background:#70e1f5;box-shadow:0 0 12px #70e1f5}
+.splash-title{font-size:32px;letter-spacing:3px;text-shadow:0 0 18px #70e1f5}
+.splash-content>p{margin-top:10px;color:#a9ddeb;font-size:12px;letter-spacing:2px}
+.loading-track{width:180px;height:5px;margin:28px auto 12px;background:#263d58;border-radius:20px;overflow:hidden}
+.loading-progress{height:100%;width:40%;background:linear-gradient(90deg,#70e1f5,#a78bfa);animation:load 1.5s infinite}
+.loading-text{font-size:10px;color:#a9ddeb;letter-spacing:2px}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes o1{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes o2{from{transform:translate(-50%,-50%) rotate(60deg) scaleY(.8)}to{transform:translate(-50%,-50%) rotate(420deg) scaleY(.8)}}
+@keyframes o3{from{transform:translate(-50%,-50%) rotate(-60deg) scaleY(.8)}to{transform:translate(-50%,-50%) rotate(300deg) scaleY(.8)}}
+@keyframes load{to{transform:translateX(260%)}}
+.header{min-height:65px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(23,36,56,.95);border-bottom:1px solid #70e1f533;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
+.logo{display:flex;align-items:center;gap:9px;color:#70e1f5}
+.logo>span{font-size:28px}
+.logo h1{font-size:21px}
+.logo p{font-size:10px;color:#aab8cc;margin-top:3px}
+#installBtn{display:none;padding:9px 14px;border:0;border-radius:20px;background:linear-gradient(135deg,#70e1f5,#a5f3fc);color:#102033;font-weight:bold}
+#installBtn.visible{display:block}
+main{width:100%;max-width:1100px;margin:auto;padding:18px 14px 30px}
+.hero{text-align:center;padding:28px 18px;margin-bottom:22px;border-radius:20px;background:linear-gradient(135deg,#203d5b,#18283f);border:1px solid #70e1f533;box-shadow:0 10px 30px #0003}
+.hero h2{font-size:27px;margin:10px 0;color:#fff}
+.hero h2 span{color:#70e1f5}
+.hero p{color:#c2d2e7;font-size:14px;line-height:1.7}
+.hero .welcome{color:#70e1f5;font-size:11px;letter-spacing:2px}
+.search-section{margin:18px 0 24px}
+input[type=search],.inner-search{width:100%;padding:14px 16px;border:1px solid #3a5674;border-radius:13px;outline:none;background:#172438;color:white;font-size:15px}
+input:focus{border-color:#70e1f5;box-shadow:0 0 12px #70e1f533}
+input::placeholder{color:#8ea1b9}
+.section-heading h2{color:#83e7f5;font-size:22px}
+.section-heading p{color:#aab8cc;font-size:13px;margin-top:5px}
+.card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0 25px}
+.lab-card{min-height:125px;padding:17px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:17px;border:1px solid #ffffff59;color:#172438;cursor:pointer;transition:.2s;box-shadow:0 6px 16px #0003}
+.lab-card:active{transform:scale(.96)}
+.lab-card:hover{transform:translateY(-4px)}
+.lab-card h3{font-size:15px;margin-bottom:7px}
+.lab-card p{font-size:12px;line-height:1.5;color:#34445a}
+.lab-card span{font-size:12px;font-weight:bold;margin-top:8px}
+.card-icon{font-size:30px;margin-bottom:10px}
+.card-1{background:linear-gradient(135deg,#c4f1f9,#a7e4f2)}
+.card-2{background:linear-gradient(135deg,#e4d4ff,#cbb5fa)}
+.card-3{background:linear-gradient(135deg,#d2f8df,#a9eec2)}
+.card-4{background:linear-gradient(135deg,#ffe5b8,#ffd18a)}
+.card-5{background:linear-gradient(135deg,#ffd8e8,#f8b9d3)}
+.card-6{background:linear-gradient(135deg,#d6e3ff,#b9ccff)}
+.card-7{background:linear-gradient(135deg,#fff0b8,#f9db83)}
+#pageContent{margin-top:20px}
+.page-content{padding:20px 16px;border-radius:18px;background:#172438;border:1px solid #70e1f533;box-shadow:0 8px 25px #0003}
+.page-content h2{margin:15px 0;color:#83e7f5;font-size:22px}
+.page-content h3{margin:10px 0;color:#a5e9f5;font-size:17px}
+.page-content p{color:#d1dced;font-size:14px;line-height:1.8;margin-bottom:10px}
+.page-content ul{padding-left:22px;color:#d1dced;line-height:1.9}
+.page-content li{margin-bottom:5px}
+.info-card,.element-card,.compound-card,.reaction-card,.detail-card{padding:15px;margin:12px 0;border-radius:13px;background:#20344e;border:1px solid #70e1f526}
+.info-card p,.element-card p,.compound-card p,.reaction-card p,.detail-card p{color:#d3dfef}
+.back-btn,.action-btn,.page-content button{padding:10px 16px;margin:5px 5px 8px 0;border:0;border-radius:10px;background:linear-gradient(135deg,#70e1f5,#9be7ee);color:#102033;font-weight:bold}
+.element-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:15px}
+.element-tile{min-width:0;padding:10px 5px;border:1px solid #70e1f555;border-radius:10px;background:#203d5b;color:white;text-align:center;cursor:pointer}
+.element-tile strong{display:block;font-size:22px;color:#70e1f5}
+.element-tile small{display:block;font-size:10px;margin-top:5px;overflow-wrap:anywhere}
+.element-tile:hover{background:#315273}
+.data-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+.data-table th,.data-table td{padding:10px 7px;text-align:left;border:1px solid #344b68;color:#e6efff}
+.data-table th{background:#294563;color:#8be9f7}
+.data-table tr:nth-child(even){background:#1c3049}
+.detail-symbol{font-size:60px;color:#70e1f5;font-weight:bold;text-align:center;padding:20px}
+.atom-model{height:240px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:15px;background:radial-gradient(circle,#243f60,#142239);margin:18px 0}
+.atom-core{width:25px;height:25px;border-radius:50%;background:#ffb347;box-shadow:0 0 25px #ffb347;z-index:2}
+.atom-ring{position:absolute;width:130px;height:55px;border:1px solid #70e1f5;border-radius:50%;animation:spin 4s linear infinite}
+.atom-ring:nth-child(2){transform:rotate(60deg)}
+.atom-ring:nth-child(3){transform:rotate(-60deg)}
+.atom-ring:after{content:"";position:absolute;top:0;left:50%;width:9px;height:9px;border-radius:50%;background:#70e1f5;box-shadow:0 0 10px #70e1f5}
+@keyframes spin{to{rotate:360deg}}
+.formula{padding:13px;background:#102033;border-radius:10px;color:#70e1f5;font-size:19px;text-align:center;margin:10px 0;overflow-wrap:anywhere}
+.empty-message,.no-result{padding:18px;text-align:center;color:#aabbd0;border-radius:12px;background:#1d3048;margin:12px 0}
+footer{padding:22px 12px;margin-top:30px;text-align:center;color:#8fa5bd;font-size:12px;border-top:1px solid #70e1f526}
+#installMessage{text-align:center;color:#8be9f7;font-size:12px;margin-top:8px}
+@media(min-width:650px){.card-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}main{padding:25px 22px 40px}.hero h2{font-size:34px}.lab-card{min-height:150px}.element-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:360px){.logo h1{font-size:18px}.header{padding:10px}.lab-card{min-height:112px;padding:12px 8px}.lab-card h3{font-size:13px}.hero h2{font-size:23px}.element-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
