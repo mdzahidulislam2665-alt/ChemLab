@@ -3,41 +3,32 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101827">
-  <meta name="description" content="ChemLab - Explore the world of Chemistry">
-
-  <title>ChemLab | Chemistry Lab</title>
-
+  <meta name="description" content="ChemLab - Explore the World of Chemistry">
+  <title>ChemLab | Science Laboratory</title>
   <link rel="manifest" href="./manifest.web">
   <link rel="stylesheet" href="./style.css">
-
 </head>
 <body>
 
-  <!-- SPLASH SCREEN -->
   <div id="splashScreen">
     <div class="splash-content">
-
       <div class="atom-animation">
         <div class="nucleus"></div>
         <div class="orbit orbit-one"><span class="electron"></span></div>
         <div class="orbit orbit-two"><span class="electron"></span></div>
         <div class="orbit orbit-three"><span class="electron"></span></div>
       </div>
-
       <h1 class="splash-title">ChemLab</h1>
       <p>EXPLORE THE WORLD OF CHEMISTRY</p>
-
       <div class="loading-track">
         <div class="loading-progress"></div>
       </div>
-
       <span class="loading-text">INITIALIZING SCIENCE LAB...</span>
     </div>
   </div>
 
-  <!-- HEADER -->
   <header class="header">
     <div class="logo">
       <span>⚛️</span>
@@ -46,34 +37,28 @@
         <p>Futuristic Science Lab</p>
       </div>
     </div>
-
     <button id="installBtn" type="button">📲 Install App</button>
   </header>
 
   <main>
-
-    <!-- HERO -->
-    <section class="hero">
+    <section class="hero" id="heroSection">
       <p class="welcome">WELCOME TO CHEMLAB</p>
       <h2>Discover The World Of <span>Chemistry</span></h2>
       <p>Learn, Explore and Understand Chemistry in a new way.</p>
     </section>
 
-    <!-- SEARCH -->
-    <section class="search-section">
+    <section class="search-section" id="homeSearch">
       <input type="search" id="elementSearch"
-        placeholder="Search Elements, Compounds...">
+        placeholder="🔍 Search Laboratory Sections...">
     </section>
 
-    <!-- DASHBOARD -->
-    <section class="dashboard">
+    <section class="dashboard" id="dashboard">
       <div class="section-heading">
         <h2>Explore Laboratory</h2>
         <p>Choose your learning section</p>
       </div>
 
       <div class="card-grid">
-
         <div class="lab-card card-1" onclick="openPage('periodic')">
           <div class="card-icon">🧪</div>
           <h3>Periodic Table</h3>
@@ -116,25 +101,21 @@
           <span>Explore →</span>
         </div>
 
-        <div class="lab-card card-2" onclick="openPage('information')">
+        <div class="lab-card card-7" onclick="openPage('information')">
           <div class="card-icon">ℹ️</div>
           <h3>Information</h3>
           <p>About ChemLab and its features</p>
           <span>Explore →</span>
         </div>
-
       </div>
     </section>
 
-    <!-- DYNAMIC CONTENT -->
     <section id="pageContent" class="page-content">
       <h2>Welcome to ChemLab</h2>
-      <p>Select a laboratory section to get started.</p>
+      <p>Choose a laboratory section to get started.</p>
     </section>
-
   </main>
 
-  <!-- FOOTER -->
   <footer>
     <h3>⚛️ ChemLab</h3>
     <p>Explore • Learn • Discover</p>
@@ -144,6 +125,5 @@
   <div id="installMessage"></div>
 
   <script src="./app.js"></script>
-
 </body>
 </html>
