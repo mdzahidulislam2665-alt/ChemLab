@@ -4,14 +4,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="ChemLab - Explore the World of Chemistry">
-  <title>ChemLab | Science Laboratory</title>
+  <meta name="theme-color" content="#080D1B">
+  <meta name="description" content="ChemLab - Futuristic Interactive Science Laboratory">
+  <title>ChemLab | Futuristic Science Lab</title>
+
   <link rel="manifest" href="./manifest.web">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 
+  <!-- SPLASH SCREEN -->
   <div id="splashScreen">
     <div class="splash-content">
       <div class="atom-animation">
@@ -20,110 +22,170 @@
         <div class="orbit orbit-two"><span class="electron"></span></div>
         <div class="orbit orbit-three"><span class="electron"></span></div>
       </div>
+
       <h1 class="splash-title">ChemLab</h1>
-      <p>EXPLORE THE WORLD OF CHEMISTRY</p>
+      <p>FUTURISTIC SCIENCE LABORATORY</p>
+
       <div class="loading-track">
         <div class="loading-progress"></div>
       </div>
+
       <span class="loading-text">INITIALIZING SCIENCE LAB...</span>
     </div>
   </div>
 
+  <!-- HEADER -->
   <header class="header">
     <div class="logo">
-      <span>⚛️</span>
+      <div class="main-logo">
+        <span>⚛</span>
+      </div>
+
       <div>
         <h1>ChemLab</h1>
-        <p>Futuristic Science Lab</p>
+        <p>Futuristic Science Laboratory</p>
       </div>
     </div>
-    <button id="installBtn" type="button">📲 Install App</button>
+
+    <button id="installBtn" type="button">
+      <span>⇩</span> Install App
+    </button>
   </header>
 
   <main>
+
+    <!-- HERO -->
     <section class="hero" id="heroSection">
-      <p class="welcome">WELCOME TO CHEMLAB</p>
-      <h2>Discover The World Of <span>Chemistry</span></h2>
-      <p>Learn, Explore and Understand Chemistry in a new way.</p>
+      <div class="hero-glow"></div>
+
+      <p class="welcome">WELCOME TO THE FUTURE OF SCIENCE</p>
+
+      <h2>
+        Explore The World Of
+        <span>Chemistry</span>
+      </h2>
+
+      <p>
+        Discover elements, atoms, molecules and chemical reactions
+        through an interactive science experience.
+      </p>
+
+      <div class="hero-tags">
+        <span>⚛ ATOMS</span>
+        <span>🧬 MOLECULES</span>
+        <span>⚗ CHEMISTRY</span>
+      </div>
     </section>
 
+    <!-- HOME SEARCH -->
     <section class="search-section" id="homeSearch">
-      <input type="search" id="elementSearch"
-        placeholder="🔍 Search Laboratory Sections...">
+      <div class="search-heading">
+        <h3>⌕ Laboratory Search</h3>
+        <p>Find your science laboratory section</p>
+      </div>
+
+      <input
+        type="search"
+        id="elementSearch"
+        placeholder="Search laboratory sections..."
+        autocomplete="off"
+      >
     </section>
 
+    <!-- DASHBOARD -->
     <section class="dashboard" id="dashboard">
+
       <div class="section-heading">
+        <p class="section-label">DISCOVER • EXPLORE • LEARN</p>
         <h2>Explore Laboratory</h2>
-        <p>Choose your learning section</p>
+        <p>Select a laboratory to begin your journey.</p>
       </div>
 
       <div class="card-grid">
+
         <div class="lab-card card-1" onclick="openPage('periodic')">
-          <div class="card-icon">🧪</div>
+          <div class="card-icon icon-periodic">⚛</div>
+          <div class="card-number">LAB 01</div>
           <h3>Periodic Table</h3>
-          <p>Explore all 118 elements</p>
-          <span>Explore →</span>
+          <p>Explore all 118 chemical elements.</p>
+          <span>Explore Laboratory ↗</span>
         </div>
 
         <div class="lab-card card-2" onclick="openPage('atom')">
-          <div class="card-icon">⚛️</div>
+          <div class="card-icon icon-atom">◉</div>
+          <div class="card-number">LAB 02</div>
           <h3>Atomic Structure</h3>
-          <p>Discover the world of atoms</p>
-          <span>Explore →</span>
+          <p>Explore the hidden world of atoms.</p>
+          <span>Explore Laboratory ↗</span>
         </div>
 
         <div class="lab-card card-3" onclick="openPage('electron')">
-          <div class="card-icon">🔬</div>
+          <div class="card-icon icon-electron">〰</div>
+          <div class="card-number">LAB 03</div>
           <h3>Electron Configuration</h3>
-          <p>Learn electron arrangements</p>
-          <span>Explore →</span>
+          <p>Discover electron arrangements.</p>
+          <span>Explore Laboratory ↗</span>
         </div>
 
         <div class="lab-card card-4" onclick="openPage('compounds')">
-          <div class="card-icon">🧬</div>
+          <div class="card-icon icon-compound">🧬</div>
+          <div class="card-number">LAB 04</div>
           <h3>Chemical Compounds</h3>
-          <p>Search chemical formulas</p>
-          <span>Explore →</span>
+          <p>Discover molecules and formulas.</p>
+          <span>Explore Laboratory ↗</span>
         </div>
 
         <div class="lab-card card-5" onclick="openPage('acids')">
-          <div class="card-icon">⚗️</div>
+          <div class="card-icon icon-acid">⚗</div>
+          <div class="card-number">LAB 05</div>
           <h3>Acids & Bases</h3>
-          <p>Explore acids and bases</p>
-          <span>Explore →</span>
+          <p>Explore acids, bases and pH.</p>
+          <span>Explore Laboratory ↗</span>
         </div>
 
         <div class="lab-card card-6" onclick="openPage('reactions')">
-          <div class="card-icon">🧫</div>
+          <div class="card-icon icon-reaction">✧</div>
+          <div class="card-number">LAB 06</div>
           <h3>Chemical Reactions</h3>
-          <p>Discover chemical reactions</p>
-          <span>Explore →</span>
+          <p>Discover chemical transformations.</p>
+          <span>Explore Laboratory ↗</span>
         </div>
 
         <div class="lab-card card-7" onclick="openPage('information')">
-          <div class="card-icon">ℹ️</div>
-          <h3>Information</h3>
-          <p>About ChemLab and its features</p>
-          <span>Explore →</span>
+          <div class="card-icon icon-info">⌘</div>
+          <div class="card-number">LAB 07</div>
+          <h3>Information Center</h3>
+          <p>Explore the ChemLab knowledge center.</p>
+          <span>Explore Laboratory ↗</span>
         </div>
+
       </div>
     </section>
 
+    <!-- DYNAMIC PAGE CONTENT -->
     <section id="pageContent" class="page-content">
-      <h2>Welcome to ChemLab</h2>
-      <p>Choose a laboratory section to get started.</p>
+
+      <div class="empty-lab">
+        <div class="empty-lab-icon">⚛</div>
+        <h2>Welcome to ChemLab</h2>
+        <p>Select a laboratory section to begin exploring.</p>
+      </div>
+
     </section>
+
   </main>
 
+  <!-- FOOTER -->
   <footer>
-    <h3>⚛️ ChemLab</h3>
-    <p>Explore • Learn • Discover</p>
-    <p>© 2026 ChemLab</p>
+    <div class="footer-logo">⚛ ChemLab</div>
+    <p>EXPLORE • LEARN • DISCOVER</p>
+    <p>© 2026 ChemLab | Science Laboratory</p>
   </footer>
 
+  <!-- INSTALL MESSAGE -->
   <div id="installMessage"></div>
 
   <script src="./app.js"></script>
+
 </body>
 </html>
