@@ -4,13 +4,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <meta name="theme-color" content="#080D1B">
   <meta name="description" content="ChemLab - Futuristic Interactive Science Laboratory">
+
+  <meta name="application-name" content="ChemLab">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
 
   <title>ChemLab | Future Science Lab</title>
 
   <link rel="manifest" href="./manifest.web">
   <link rel="stylesheet" href="./style.css">
+
 </head>
 
 <body>
@@ -21,9 +27,15 @@
 
       <div class="atom-animation">
         <div class="nucleus"></div>
-        <div class="orbit orbit-one"><span class="electron"></span></div>
-        <div class="orbit orbit-two"><span class="electron"></span></div>
-        <div class="orbit orbit-three"><span class="electron"></span></div>
+        <div class="orbit orbit-one">
+          <span class="electron"></span>
+        </div>
+        <div class="orbit orbit-two">
+          <span class="electron"></span>
+        </div>
+        <div class="orbit orbit-three">
+          <span class="electron"></span>
+        </div>
       </div>
 
       <h1 class="splash-title">ChemLab</h1>
@@ -33,7 +45,9 @@
         <div class="loading-progress"></div>
       </div>
 
-      <span class="loading-text">INITIALIZING SCIENCE LAB...</span>
+      <span class="loading-text">
+        INITIALIZING SCIENCE LAB...
+      </span>
 
     </div>
   </div>
@@ -43,6 +57,7 @@
   <header class="header">
 
     <div class="logo">
+
       <div class="main-logo">
         <span>⚛</span>
       </div>
@@ -51,6 +66,7 @@
         <h1>ChemLab</h1>
         <p>Futuristic Science Laboratory</p>
       </div>
+
     </div>
 
     <button id="installBtn" type="button">
@@ -62,12 +78,14 @@
 
   <main>
 
-    <!-- HERO -->
+    <!-- HERO SECTION -->
     <section class="hero" id="heroSection">
 
       <div class="hero-glow"></div>
 
-      <p class="welcome">WELCOME TO THE FUTURE OF SCIENCE</p>
+      <p class="welcome">
+        WELCOME TO THE FUTURE OF SCIENCE
+      </p>
 
       <h2>
         Explore The World Of
@@ -97,6 +115,7 @@
       </div>
 
       <div class="search-box">
+
         <span>⌕</span>
 
         <input
@@ -105,6 +124,7 @@
           placeholder="Search elements, atoms, molecules..."
           autocomplete="off"
         >
+
       </div>
 
     </section>
@@ -115,7 +135,9 @@
 
       <div class="section-heading">
 
-        <p class="section-label">DISCOVER • EXPLORE • LEARN</p>
+        <p class="section-label">
+          DISCOVER • EXPLORE • LEARN
+        </p>
 
         <h2>Explore Laboratory</h2>
 
@@ -127,65 +149,107 @@
       <div class="card-grid">
 
         <div class="lab-card card-1" onclick="openPage('periodic')">
+
           <div class="card-icon icon-periodic">⚛</div>
+
           <div class="card-number">LAB 01</div>
+
           <h3>Periodic Table</h3>
+
           <p>Explore all 118 chemical elements.</p>
+
           <span>Explore Laboratory ↗</span>
+
         </div>
 
 
         <div class="lab-card card-2" onclick="openPage('atom')">
+
           <div class="card-icon icon-atom">◉</div>
+
           <div class="card-number">LAB 02</div>
+
           <h3>Atomic Structure</h3>
+
           <p>Explore the hidden world of atoms.</p>
+
           <span>Explore Laboratory ↗</span>
+
         </div>
 
 
         <div class="lab-card card-3" onclick="openPage('electron')">
+
           <div class="card-icon icon-electron">〰</div>
+
           <div class="card-number">LAB 03</div>
+
           <h3>Electron Configuration</h3>
+
           <p>Discover electron arrangements.</p>
+
           <span>Explore Laboratory ↗</span>
+
         </div>
 
 
         <div class="lab-card card-4" onclick="openPage('compounds')">
+
           <div class="card-icon icon-compound">🧬</div>
+
           <div class="card-number">LAB 04</div>
+
           <h3>Chemical Compounds</h3>
+
           <p>Discover molecules and formulas.</p>
+
           <span>Explore Laboratory ↗</span>
+
         </div>
 
 
         <div class="lab-card card-5" onclick="openPage('acids')">
+
           <div class="card-icon icon-acid">⚗</div>
+
           <div class="card-number">LAB 05</div>
+
           <h3>Acids & Bases</h3>
+
           <p>Explore acids, bases and pH.</p>
+
           <span>Explore Laboratory ↗</span>
+
         </div>
 
 
         <div class="lab-card card-6" onclick="openPage('reactions')">
+
           <div class="card-icon icon-reaction">✧</div>
+
           <div class="card-number">LAB 06</div>
+
           <h3>Chemical Reactions</h3>
+
           <p>Discover chemical transformations.</p>
+
           <span>Explore Laboratory ↗</span>
+
         </div>
 
 
         <div class="lab-card card-7" onclick="openPage('information')">
+
           <div class="card-icon icon-info">⌘</div>
+
           <div class="card-number">LAB 07</div>
+
           <h3>Information Center</h3>
+
           <p>Explore the ChemLab knowledge center.</p>
+
           <span>Explore Laboratory ↗</span>
+
         </div>
 
       </div>
@@ -197,11 +261,15 @@
     <section id="pageContent" class="page-content">
 
       <div class="empty-lab">
+
         <div class="empty-lab-icon">⚛</div>
 
         <h2>Welcome to ChemLab</h2>
 
-        <p>Select a laboratory section to begin exploring.</p>
+        <p>
+          Select a laboratory section to begin exploring.
+        </p>
+
       </div>
 
     </section>
@@ -225,6 +293,7 @@
   <div id="installMessage"></div>
 
 
+  <!-- JAVASCRIPT -->
   <script src="./app.js"></script>
 
 </body>
