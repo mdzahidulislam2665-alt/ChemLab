@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!content) return;
 
   // ============================================
-  // ELEMENT DATABASE
+  // ELEMENT DATABASE - ALL 118 ELEMENTS
   // ============================================
 
   const rawElements = [
@@ -166,7 +166,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ["NaOH","Sodium Hydroxide","সোডিয়াম হাইড্রোক্সাইড","40.00"],
     ["KOH","Potassium Hydroxide","পটাশিয়াম হাইড্রোক্সাইড","56.11"],
     ["CaCO3","Calcium Carbonate","ক্যালসিয়াম কার্বনেট","100.09"],
-    ["NaHCO3","Sodium Bicarbonate","সোডিয়াম বাইকার্বনেট","84.01"],
+    ["NaHCO3","Sodium Bicarbonate","সোডিয়াম বাইকার্বোনেট","84.01"],
     ["C6H12O6","Glucose","গ্লুকোজ","180.16"],
     ["C2H5OH","Ethanol","ইথানল","46.07"],
     ["H2O2","Hydrogen Peroxide","হাইড্রোজেন পারঅক্সাইড","34.01"],
@@ -179,6 +179,10 @@ document.addEventListener("DOMContentLoaded", () => {
     formula:c[0], name:c[1], bn:c[2], mass:c[3]
   }));
 
+  // ============================================
+  // ACIDS
+  // ============================================
+
   const acids = [
     ["HCl","Hydrochloric Acid","হাইড্রোক্লোরিক অ্যাসিড"],
     ["H2SO4","Sulfuric Acid","সালফিউরিক অ্যাসিড"],
@@ -187,7 +191,13 @@ document.addEventListener("DOMContentLoaded", () => {
     ["H2CO3","Carbonic Acid","কার্বনিক অ্যাসিড"],
     ["H3PO4","Phosphoric Acid","ফসফরিক অ্যাসিড"],
     ["HCOOH","Formic Acid","ফর্মিক অ্যাসিড"]
-  ].map(a => ({formula:a[0],name:a[1],bn:a[2]}));
+  ].map(a => ({
+    formula:a[0], name:a[1], bn:a[2]
+  }));
+
+  // ============================================
+  // REACTIONS
+  // ============================================
 
   const reactions = [
     ["Combination","A + B → AB","দুই বা ততোধিক পদার্থ যুক্ত হয়ে একটি পদার্থ তৈরি হয়।"],
@@ -209,15 +219,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const escapeHTML = value =>
     String(value).replace(/[&<>"']/g, char => ({
-      "&":"&amp;", "<":"&lt;", ">":"&gt;",
-      '"':"&quot;", "'":"&#039;"
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
     })[char]);
 
   function showMessage(message) {
     if (!installMessage) return;
     installMessage.textContent = message;
     installMessage.classList.add("show");
-    setTimeout(() => installMessage.classList.remove("show"), 3000);
+    setTimeout(() => {
+      installMessage.classList.remove("show");
+    }, 3000);
   }
 
   function noResults() {
@@ -238,6 +253,7 @@ document.addEventListener("DOMContentLoaded", () => {
       shells.push(count);
       remaining -= count;
     }
+
     return shells;
   }
 
@@ -259,6 +275,7 @@ document.addEventListener("DOMContentLoaded", () => {
       result.push(orbital + count);
       left -= count;
     }
+
     return result.join(" ");
   }
 
@@ -282,19 +299,44 @@ document.addEventListener("DOMContentLoaded", () => {
   setTimeout(hideSplash, 4000);
 
   // ============================================
-  // INSTALL APP
+  // INSTALL APP - SMART DETECTION
   // ============================================
 
   let deferredPrompt = null;
 
+  function isAppInstalled() {
+    return window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+  }
+
+  function hideInstallButton() {
+    if (installBtn) {
+      installBtn.style.display = "none";
+    }
+  }
+
+  if (isAppInstalled()) {
+    hideInstallButton();
+  } else {
+    hideInstallButton();
+  }
+
   window.addEventListener("beforeinstallprompt", event => {
     event.preventDefault();
     deferredPrompt = event;
-    if (installBtn) installBtn.style.display = "block";
+
+    if (!isAppInstalled() && installBtn) {
+      installBtn.style.display = "block";
+    }
   });
 
   if (installBtn) {
     installBtn.addEventListener("click", async () => {
+      if (isAppInstalled()) {
+        hideInstallButton();
+        return;
+      }
+
       if (!deferredPrompt) {
         showMessage("Chrome Menu থেকে Add to Home Screen নির্বাচন করুন।");
         return;
@@ -304,20 +346,22 @@ document.addEventListener("DOMContentLoaded", () => {
       const choice = await deferredPrompt.userChoice;
 
       if (choice.outcome === "accepted") {
-        showMessage("App install করা হচ্ছে!");
+        showMessage("ChemLab Install করা হচ্ছে!");
       }
 
       deferredPrompt = null;
+      hideInstallButton();
     });
   }
 
   window.addEventListener("appinstalled", () => {
+    hideInstallButton();
+    deferredPrompt = null;
     showMessage("ChemLab সফলভাবে Install হয়েছে!");
-    if (installBtn) installBtn.style.display = "none";
   });
 
   // ============================================
-  // NAVIGATION
+  // NAVIGATION SYSTEM
   // ============================================
 
   const pages = {
@@ -330,6 +374,65 @@ document.addEventListener("DOMContentLoaded", () => {
     information:"About ChemLab"
   };
 
+  const navItems = [
+    {id:"home",label:"Home",icon:"⌂"},
+    {id:"periodic",label:"Elements",icon:"⚛"},
+    {id:"atom",label:"Atom",icon:"◉"},
+    {id:"electron",label:"Electrons",icon:"e⁻"},
+    {id:"compounds",label:"Compounds",icon:"⚗"},
+    {id:"acids",label:"Acids",icon:"🧪"},
+    {id:"reactions",label:"Reactions",icon:"⇌"},
+    {id:"information",label:"About",icon:"ⓘ"}
+  ];
+
+  let bottomNav = $("bottomNav");
+
+  if (!bottomNav) {
+    bottomNav = document.createElement("nav");
+    bottomNav.id = "bottomNav";
+    bottomNav.className = "bottom-nav";
+    bottomNav.setAttribute("aria-label","Main Navigation");
+
+    bottomNav.innerHTML = navItems.map(item => `
+      <button
+        type="button"
+        class="nav-item nav-${item.id}"
+        data-page="${item.id}"
+        aria-label="${item.label}"
+      >
+        <span class="nav-icon">${item.icon}</span>
+        <span class="nav-label">${item.label}</span>
+      </button>
+    `).join("");
+
+    document.body.appendChild(bottomNav);
+  }
+
+  function setActiveNav(page) {
+    document.querySelectorAll(".nav-item").forEach(button => {
+      const active = button.dataset.page === page;
+
+      button.classList.toggle("active",active);
+      button.setAttribute(
+        "aria-current",
+        active ? "page" : "false"
+      );
+    });
+  }
+
+  bottomNav.addEventListener("click", event => {
+    const button = event.target.closest(".nav-item");
+    if (!button) return;
+
+    const page = button.dataset.page;
+
+    if (page === "home") {
+      window.goHome();
+    } else {
+      window.openPage(page);
+    }
+  });
+
   window.openPage = function(page) {
     if (!pages[page]) return;
 
@@ -338,7 +441,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (homeSearch) homeSearch.style.display = "none";
 
     content.style.display = "block";
+
+    setActiveNav(page);
     renderPage(page);
+
     window.scrollTo({top:0,behavior:"smooth"});
   };
 
@@ -350,6 +456,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (hero) hero.style.display = "";
     if (homeSearch) homeSearch.style.display = "";
 
+    setActiveNav("home");
+
     window.scrollTo({top:0,behavior:"smooth"});
   };
 
@@ -359,10 +467,12 @@ document.addEventListener("DOMContentLoaded", () => {
         <button class="back-btn" onclick="goHome()">← Home</button>
         <h2>${pages[page]}</h2>
         <div class="page-search">
-          <input id="pageSearch"
+          <input
+            id="pageSearch"
             type="search"
             placeholder="Search ${pages[page]}..."
-            autocomplete="off">
+            autocomplete="off"
+          >
         </div>
       </div>
       <div id="pageResults"></div>
@@ -448,7 +558,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const e = elements.find(x => x.number === number);
     if (!e) return;
 
+    setActiveNav("periodic");
+
     const shells = getShells(e.number);
+
+    content.style.display = "block";
+
+    if (dashboard) dashboard.style.display = "none";
+    if (hero) hero.style.display = "none";
+    if (homeSearch) homeSearch.style.display = "none";
 
     content.innerHTML = `
       <button class="back-btn" onclick="openPage('periodic')">
@@ -464,9 +582,8 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
 
         <div class="atom-visual">
-          <div class="nucleus">
-            ${e.symbol}
-          </div>
+          <div class="nucleus">${e.symbol}</div>
+
           ${shells.map((count,index) => `
             <div class="orbit orbit-${index+1}">
               <span>${count} e⁻</span>
@@ -497,12 +614,14 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="science-info">
         <h3>Atomic Structure</h3>
         <p>পরমাণু হলো মৌলের ক্ষুদ্রতম কণা যা মৌলের রাসায়নিক ধর্ম বজায় রাখে।</p>
+
         <div class="atom-visual">
           <div class="nucleus">+</div>
           <div class="orbit orbit-1"></div>
           <div class="orbit orbit-2"></div>
           <div class="orbit orbit-3"></div>
         </div>
+
         <h3>পরমাণুর প্রধান কণা</h3>
         <p>Proton: ধনাত্মক চার্জযুক্ত কণা।</p>
         <p>Neutron: চার্জ নিরপেক্ষ কণা।</p>
@@ -558,6 +677,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <text x="60" y="121" text-anchor="middle" fill="#111">H</text>
           <text x="160" y="121" text-anchor="middle" fill="#111">H</text>
         </svg>`,
+
       CO2: `
         <svg viewBox="0 0 220 150">
           <line x1="60" y1="75" x2="160" y2="75" stroke="#9ca3af" stroke-width="8"/>
@@ -568,6 +688,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <text x="110" y="81" text-anchor="middle" fill="white">C</text>
           <text x="175" y="81" text-anchor="middle" fill="white">O</text>
         </svg>`,
+
       NH3: `
         <svg viewBox="0 0 220 150">
           <line x1="110" y1="70" x2="65" y2="120" stroke="#9ca3af" stroke-width="8"/>
@@ -582,6 +703,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <text x="155" y="126" text-anchor="middle" fill="#111">H</text>
           <text x="110" y="26" text-anchor="middle" fill="#111">H</text>
         </svg>`,
+
       CH4: `
         <svg viewBox="0 0 220 150">
           <line x1="110" y1="75" x2="110" y2="20" stroke="#9ca3af" stroke-width="8"/>
@@ -760,5 +882,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // ============================================
+  // INITIAL STATE
+  // ============================================
+
+  setActiveNav("home");
+
   console.log("ChemLab Complete App Started");
+  console.log("Elements:",elements.length);
+  console.log("Compounds:",compounds.length);
+  console.log("Acids:",acids.length);
+  console.log("Reactions:",reactions.length);
+
 });
